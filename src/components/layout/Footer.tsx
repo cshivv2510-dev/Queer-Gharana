@@ -165,7 +165,7 @@ export default function Footer() {
                   width={100}
                   height={90}
                   unoptimized
-                  className="w-auto h-14 object-contain"
+                  className="w-auto h-20 object-contain"
                   style={{ filter: "brightness(0) invert(1)" }}
                 />
               </Link>

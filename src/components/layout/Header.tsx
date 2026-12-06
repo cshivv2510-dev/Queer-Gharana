@@ -62,14 +62,16 @@ export default function Header() {
                 unoptimized
                 className="w-14 h-14 object-contain"
               />
-              <Image
-                src="/Queer-Gharana/Text_logo.png"
-                alt="Queer Gharana Text Logo"
-                width={100}
-                height={90}
-                unoptimized
-                className="w-auto h-16 object-contain"
-              />
+              <div className="relative w-36 sm:w-44 h-14 shrink-0 overflow-hidden">
+                <Image
+                  src="/Queer-Gharana/Text_logo.png"
+                  alt="Queer Gharana Text Logo"
+                  width={1200}
+                  height={896}
+                  unoptimized
+                  className="absolute left-0 top-1/2 w-full max-w-none -translate-y-1/2 object-contain"
+                />
+              </div>
             </Link>
 
             {/* Desktop nav — centered */}
@@ -136,14 +138,16 @@ export default function Header() {
                 unoptimized
                 className="w-14 h-14 object-contain"
               />
-              <Image
-                src="/Queer-Gharana/Text_logo.png"
-                alt="Queer Gharana Text Logo"
-                width={100}
-                height={90}
-                unoptimized
-                className="w-auto h-16 object-contain"
-              />
+              <div className="relative w-36 sm:w-44 h-14 shrink-0 overflow-hidden">
+                <Image
+                  src="/Queer-Gharana/Text_logo.png"
+                  alt="Queer Gharana Text Logo"
+                  width={1200}
+                  height={896}
+                  unoptimized
+                  className="absolute left-0 top-1/2 w-full max-w-none -translate-y-1/2 object-contain"
+                />
+              </div>
             </div>
             <button
               onClick={() => setMenuOpen(false)}
