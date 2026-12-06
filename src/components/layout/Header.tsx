@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -49,12 +51,22 @@ export default function Header() {
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group" aria-label="Queer Gharana">
-              <div className="w-8 h-8 rounded-sm bg-black flex items-center justify-center transition-all duration-200 group-hover:bg-[#DB5E81]">
-                <span className="text-white text-xs font-bold tracking-tighter">QG</span>
-              </div>
-              <span className="font-bold text-base tracking-tight text-black hidden sm:block">
-                Queer Gharana
-              </span>
+              <Image
+                src="queer-gharana-logo.png"
+                alt="Queer Gharana Logo"
+                width={70}
+                height={70}
+                unoptimized
+                className="w-14 h-14 object-contain"
+              />
+              <Image
+                src="QG_text.png"
+                alt="Queer Gharana Text Logo"
+                width={100}
+                height={90}
+                unoptimized
+                className="w-auto h-14 object-contain"
+              />
             </Link>
 
             {/* Desktop nav — centered */}
@@ -111,10 +123,22 @@ export default function Header() {
           {/* Header */}
           <div className="flex items-center justify-between mb-12">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-sm bg-[#DB5E81] flex items-center justify-center">
-                <span className="text-white text-xs font-bold">QG</span>
-              </div>
-              <span className="font-bold text-base text-white">Queer Gharana</span>
+              <Image
+                src="queer-gharana-logo.png"
+                alt="Queer Gharana Logo"
+                width={70}
+                height={70}
+                unoptimized
+                className="w-14 h-14 object-contain"
+              />
+              <Image
+                src="QG_text.png"
+                alt="Queer Gharana Text Logo"
+                width={100}
+                height={90}
+                unoptimized
+                className="w-auto h-14 object-contain"
+              />
             </div>
             <button
               onClick={() => setMenuOpen(false)}
