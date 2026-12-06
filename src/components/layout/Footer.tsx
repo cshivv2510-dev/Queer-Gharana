@@ -151,7 +151,7 @@ export default function Footer() {
               <Link href="/" className="flex items-center gap-2.5 mb-4" aria-label="Queer Gharana">
                 <div className="w-14 h-14 bg-white flex items-center justify-center flex-shrink-0">
                   <Image
-                    src="queer-gharana-logo.png"
+                    src="/Queer-Gharana/queer-gharana-logo.png"
                     alt="Queer Gharana Logo"
                     width={70}
                     height={70}
@@ -160,7 +160,7 @@ export default function Footer() {
                   />
                 </div>
                 <Image
-                  src="QG_text.png"
+                  src="/Queer-Gharana/QG_text.png"
                   alt="Queer Gharana Text Logo"
                   width={100}
                   height={90}

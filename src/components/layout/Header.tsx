@@ -55,7 +55,7 @@ export default function Header() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group" aria-label="Queer Gharana">
               <Image
-                src="queer-gharana-logo.png"
+                src="/Queer-Gharana/queer-gharana-logo.png"
                 alt="Queer Gharana Logo"
                 width={70}
                 height={70}
@@ -63,7 +63,7 @@ export default function Header() {
                 className="w-14 h-14 object-contain"
               />
               <Image
-                src="QG_text.png"
+                src="/Queer-Gharana/QG_text.png"
                 alt="Queer Gharana Text Logo"
                 width={100}
                 height={90}
@@ -129,7 +129,7 @@ export default function Header() {
           <div className="flex items-center justify-between mb-12">
             <div className="flex items-center gap-2.5">
               <Image
-                src="queer-gharana-logo.png"
+                src="/Queer-Gharana/queer-gharana-logo.png"
                 alt="Queer Gharana Logo"
                 width={70}
                 height={70}
@@ -137,7 +137,7 @@ export default function Header() {
                 className="w-14 h-14 object-contain"
               />
               <Image
-                src="QG_text.png"
+                src="/Queer-Gharana/QG_text.png"
                 alt="Queer Gharana Text Logo"
                 width={100}
                 height={90}

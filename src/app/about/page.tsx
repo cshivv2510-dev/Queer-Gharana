@@ -66,6 +66,45 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* The story of Queer Gharana */}
+      <section className="py-12 lg:py-20 border-b border-black bg-white">
+        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
+          <h2
+            className="font-bold text-4xl lg:text-5xl text-black leading-tight mb-8"
+            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          >
+            The story of Queer Gharana.
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] border border-black">
+            <div className="min-h-64 lg:border-r border-black" />
+            <div className="min-h-48 border-t lg:border-t-0 border-black" />
+          </div>
+        </div>
+      </section>
+
+      {/* Meet the team */}
+      <section className="py-12 lg:py-20 border-b border-black bg-[#fafafa]">
+        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
+          <h2
+            className="font-bold text-4xl lg:text-5xl text-black leading-tight mb-8"
+            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          >
+            Meet the team.
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3].map((card) => (
+              <div
+                key={card}
+                className="reveal border border-black hover:bg-[#DB5E81] transition-colors duration-200 group"
+              >
+                <div className="aspect-[4/3] bg-white border-b border-black group-hover:bg-white transition-colors" />
+                <div className="min-h-40 p-6" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* What Gharana means */}
       <section className="py-12 lg:py-20 border-b border-black bg-[#fafafa]">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
