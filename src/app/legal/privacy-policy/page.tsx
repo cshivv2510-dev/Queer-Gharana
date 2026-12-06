@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   const sections = [
     {
       title: "Who we are",
-      content: "Queer Gharana is a community platform for LGBTQ+ people in India. Our website is at queergharana.in. We can be reached at hello@queergharana.in.",
+      content: "Queer Gharana is an inclusive LGBTQIA+ community space in Navi Mumbai for queer, trans, and non-binary people and allies. For general enquiries, contact queergharana@gmail.com.",
     },
     {
       title: "What data we collect",

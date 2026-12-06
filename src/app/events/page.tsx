@@ -4,7 +4,8 @@ import { upcomingEvents, pastEvents } from "@/lib/data/events";
 
 export const metadata: Metadata = {
   title: "Events",
-  description: "Upcoming and past Queer Gharana events — workshops, panels, book club sessions, and community gatherings.",
+  description:
+    "Queer Gharana’s inclusive LGBTQIA+ space in Navi Mumbai brings people together through queer events, workshops, performances, open mics, and community meetups.",
 };
 
 export default function EventsPage() {
@@ -31,41 +32,64 @@ export default function EventsPage() {
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <p className="text-xs font-bold tracking-widest uppercase text-black/30 mb-8"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-            Coming up — {upcomingEvents.length} events
+            {upcomingEvents.length > 0 ? `Coming up — ${upcomingEvents.length} events` : "Upcoming events"}
           </p>
-          <div className="flex flex-col divide-y divide-black/10">
-            {upcomingEvents.map((event, i) => (
-              <Link
-                key={event.id}
-                href={`/events/${event.slug}`}
-                className="reveal group flex flex-col sm:flex-row sm:items-center gap-4 py-6 hover:bg-[#fafafa] -mx-5 px-5 transition-colors"
-              >
-                <span
-                  className="text-[#DB5E81] font-bold text-xs tracking-widest w-6 shrink-0"
-                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          {upcomingEvents.length > 0 ? (
+            <div className="flex flex-col divide-y divide-black/10">
+              {upcomingEvents.map((event, i) => (
+                <Link
+                  key={event.id}
+                  href={`/events/${event.slug}`}
+                  className="reveal group flex flex-col sm:flex-row sm:items-center gap-4 py-6 hover:bg-[#fafafa] -mx-5 px-5 transition-colors"
                 >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <h3
-                    className="font-bold text-xl text-black group-hover:text-[#DB5E81] transition-colors"
+                  <span
+                    className="text-[#DB5E81] font-bold text-xs tracking-widest w-6 shrink-0"
                     style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
                   >
-                    {event.title}
-                  </h3>
-                  <p className="text-sm text-black/50 mt-1 line-clamp-1">{event.description}</p>
-                </div>
-                <div className="flex items-center gap-4 text-xs text-black/40 shrink-0">
-                  <span>{event.date}</span>
-                  <span className="hidden sm:block">{event.location}</span>
-                  <span className={`pill ${event.isOnline ? "text-green-700 border-green-700" : "text-black/40 border-black/20"}`}>
-                    {event.isOnline ? "Online" : "In-person"}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                </div>
-                <span className="text-black/20 group-hover:text-[#DB5E81] ml-2 text-xl transition-colors">→</span>
+                  <div className="flex-1 min-w-0">
+                    <h3
+                      className="font-bold text-xl text-black group-hover:text-[#DB5E81] transition-colors"
+                      style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+                    >
+                      {event.title}
+                    </h3>
+                    <p className="text-sm text-black/50 mt-1 line-clamp-1">{event.description}</p>
+                  </div>
+                  <div className="flex items-center gap-4 text-xs text-black/40 shrink-0">
+                    <span>{event.date}</span>
+                    <span className="hidden sm:block">{event.location}</span>
+                    <span className={`pill ${event.isOnline ? "text-green-700 border-green-700" : "text-black/40 border-black/20"}`}>
+                      {event.isOnline ? "Online" : "In-person"}
+                    </span>
+                  </div>
+                  <span className="text-black/20 group-hover:text-[#DB5E81] ml-2 text-xl transition-colors">→</span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="reveal border border-black bg-[#fafafa] p-8 lg:p-10">
+              <p
+                className="text-[#DB5E81] text-xs font-bold tracking-widest uppercase mb-4"
+                style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+              >
+                Currently planning
+              </p>
+              <h2
+                className="font-bold text-2xl lg:text-3xl text-black mb-3"
+                style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+              >
+                We&apos;re planning what&apos;s next.
+              </h2>
+              <p className="text-black/55 text-sm leading-relaxed max-w-2xl mb-6">
+                There are no confirmed upcoming event dates yet. Follow our official social channels for announcements when plans are ready.
+              </p>
+              <Link href="/contact" className="btn-mag btn-filled text-sm">
+                Follow us for updates →
               </Link>
-            ))}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 

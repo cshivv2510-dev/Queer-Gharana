@@ -63,14 +63,17 @@ export default function ContactPage() {
               </p>
               <div className="flex flex-col gap-0 border border-black">
                 {[
-                  { icon: "📧", label: "Email", value: "hello@queergharana.in", href: "mailto:hello@queergharana.in" },
-                  { icon: "📸", label: "Instagram", value: "@queergharana", href: "https://instagram.com" },
-                  { icon: "🐦", label: "Twitter / X", value: "@queergharana", href: "https://twitter.com" },
-                ].map((m, i) => (
+                  { icon: "📧", label: "Email", value: "queergharana@gmail.com", href: "mailto:queergharana@gmail.com" },
+                  { icon: "📸", label: "Instagram", value: "@queer.gharana", href: "https://www.instagram.com/queer.gharana/" },
+                  { icon: "🐦", label: "Twitter / X", value: "@queer_gharana", href: "https://x.com/queer_gharana" },
+                  { icon: "🧵", label: "Threads", value: "@queer.gharana", href: "https://www.threads.com/@queer.gharana" },
+                  { icon: "📌", label: "Pinterest", value: "@queergharana", href: "https://in.pinterest.com/queergharana/" },
+                  { icon: "▶️", label: "YouTube", value: "Queer Gharana", href: "https://www.youtube.com/channel/UC2giJUFcj49d_HMtxjprzuw" },
+                ].map((m, i, methods) => (
                   <a key={m.label} href={m.href}
                     target={m.href.startsWith("http") ? "_blank" : undefined}
                     rel={m.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className={`group flex items-center gap-4 p-5 hover:bg-[#DB5E81] transition-colors duration-200 ${i < 2 ? "border-b border-black" : ""}`}
+                    className={`group flex items-center gap-4 p-5 hover:bg-[#DB5E81] transition-colors duration-200 ${i < methods.length - 1 ? "border-b border-black" : ""}`}
                   >
                     <span className="text-2xl flex-shrink-0">{m.icon}</span>
                     <div>

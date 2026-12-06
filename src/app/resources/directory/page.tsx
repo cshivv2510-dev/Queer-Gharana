@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import SectionHeading from "@/components/ui/SectionHeading";
 import SearchBar from "@/components/ui/SearchBar";
 import ResourceListItem from "@/components/ui/ResourceListItem";
 import { resources, resourceCategories } from "@/lib/data/resources";

@@ -37,7 +37,10 @@ export default function Header() {
     }
   }, [menuOpen]);
 
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => setMenuOpen(false), 0);
+    return () => window.clearTimeout(timeoutId);
+  }, [pathname]);
 
   return (
     <>
@@ -48,7 +51,7 @@ export default function Header() {
         }`}
       >
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
-          <div className="flex items-center justify-between h-16 lg:h-20">
+          <div className="flex items-center justify-between h-14 lg:h-[72px]">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group" aria-label="Queer Gharana">
               <Image
@@ -65,7 +68,7 @@ export default function Header() {
                 width={100}
                 height={90}
                 unoptimized
-                className="w-auto h-14 object-contain"
+                className="w-auto h-16 object-contain"
               />
             </Link>
 
@@ -90,7 +93,9 @@ export default function Header() {
             {/* Right: CTA + hamburger */}
             <div className="flex items-center gap-3">
               <Link
-                href="/join"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfqHSL-yOQJNPjbBlrMqibWm53XNX8XulgUTOJhMtEwA4yRYQ/viewform?usp=header"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hidden sm:inline-flex btn-mag btn-filled text-sm px-5 py-2.5"
               >
                 Join ↗
@@ -137,7 +142,7 @@ export default function Header() {
                 width={100}
                 height={90}
                 unoptimized
-                className="w-auto h-14 object-contain"
+                className="w-auto h-16 object-contain"
               />
             </div>
             <button
@@ -168,7 +173,9 @@ export default function Header() {
 
           <div className="mt-8">
             <Link
-              href="/join"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfqHSL-yOQJNPjbBlrMqibWm53XNX8XulgUTOJhMtEwA4yRYQ/viewform?usp=header"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
               className="btn-mag btn-filled w-full justify-center text-base"
             >

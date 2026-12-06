@@ -28,7 +28,7 @@ export const books: Book[] = [
     blurb:
       "A landmark novel about forbidden love, caste, and the small things that rip families apart. Roy's prose is devastating and beautiful in equal measure. We're reading it through the lens of how silence operates — and what happens when it breaks.",
     discussionDate: "2026-08-29",
-    joinLink: "https://forms.google.com",
+    joinLink: "https://docs.google.com/forms/d/e/1FAIpQLSfqHSL-yOQJNPjbBlrMqibWm53XNX8XulgUTOJhMtEwA4yRYQ/viewform?usp=header",
     isCurrentMonth: true,
     goodreadsLink: "https://www.goodreads.com/book/show/9777.The_God_of_Small_Things",
   },
