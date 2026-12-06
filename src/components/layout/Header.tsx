@@ -63,7 +63,7 @@ export default function Header() {
                 className="w-14 h-14 object-contain"
               />
               <Image
-                src="/Queer-Gharana/QG_text.png"
+                src="/Queer-Gharana/Text_logo.png"
                 alt="Queer Gharana Text Logo"
                 width={100}
                 height={90}
@@ -137,7 +137,7 @@ export default function Header() {
                 className="w-14 h-14 object-contain"
               />
               <Image
-                src="/Queer-Gharana/QG_text.png"
+                src="/Queer-Gharana/Text_logo.png"
                 alt="Queer Gharana Text Logo"
                 width={100}
                 height={90}
