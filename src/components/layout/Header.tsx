@@ -104,7 +104,7 @@ export default function Header() {
               </Link>
               <button
                 onClick={() => setMenuOpen(true)}
-                className="lg:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5 group"
+                className="lg:hidden w-11 h-11 flex flex-col justify-center items-center gap-1.5 group"
                 aria-label="Open menu"
                 aria-expanded={menuOpen}
               >
@@ -121,14 +121,15 @@ export default function Header() {
       <dialog
         ref={dialogRef}
         onClose={() => setMenuOpen(false)}
-        className="fixed inset-0 w-full h-full max-w-none max-h-none m-0 bg-black p-0 overflow-hidden
+        onCancel={() => setMenuOpen(false)}
+        className="fixed inset-0 w-full h-dvh max-w-none max-h-none m-0 bg-black p-0 overflow-hidden
           [&[open]]:flex [&[open]]:flex-col"
         aria-label="Mobile navigation"
         style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
       >
-        <div className="flex flex-col h-full px-6 py-6">
+        <div className="flex flex-col h-full min-h-0 px-4 sm:px-6 py-5 sm:py-6">
           {/* Header */}
-          <div className="flex items-center justify-between mb-12">
+          <div className="flex items-center justify-between mb-8 sm:mb-12">
             <div className="flex items-center gap-2.5">
               <Image
                 src="/Queer-Gharana/queer-gharana-logo.png"
@@ -151,7 +152,7 @@ export default function Header() {
             </div>
             <button
               onClick={() => setMenuOpen(false)}
-              className="w-9 h-9 flex items-center justify-center text-white hover:text-[#DB5E81] transition-colors"
+              className="w-11 h-11 flex items-center justify-center text-white hover:text-[#DB5E81] transition-colors"
               aria-label="Close menu"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -161,13 +162,13 @@ export default function Header() {
           </div>
 
           {/* Nav links */}
-          <nav className="flex flex-col gap-2 flex-1">
+          <nav className="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto" aria-label="Mobile navigation links">
             {navLinks.map((link, i) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-5xl font-bold text-white hover:text-[#DB5E81] transition-colors duration-200 py-1 border-b border-white/10"
+                className="text-4xl md:text-5xl font-bold text-white hover:text-[#DB5E81] transition-colors duration-200 py-1 border-b border-white/10"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
                 {link.label}
@@ -175,7 +176,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <Link
               href="https://docs.google.com/forms/d/e/1FAIpQLSfqHSL-yOQJNPjbBlrMqibWm53XNX8XulgUTOJhMtEwA4yRYQ/viewform?usp=header"
               target="_blank"

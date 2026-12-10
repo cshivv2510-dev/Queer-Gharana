@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About Queer Gharana",
   description:
-    "Learn about Queer Gharana, a welcoming, community-led LGBTQIA+ safe space in Navi Mumbai for queer, trans, and non-binary people and allies.",
+    "Queer Gharana is a private, application-based LGBTQIA+ community founded in Navi Mumbai on 30 May 2026.",
 };
 
 export default function AboutPage() {
@@ -21,37 +22,47 @@ export default function AboutPage() {
             className="font-bold text-black leading-[0.9] tracking-[-0.04em] mb-10"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif", fontSize: "clamp(3rem, 9vw, 8rem)" }}
           >
-            A space for<br />
-            <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>queer</span>{" "}
-            culture.
+            A chosen<br />
+            <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>family.</span>
           </h1>
-          <p className="text-black/55 text-lg leading-relaxed max-w-xl">
-            Queer Gharana is a welcoming, community-led LGBTQIA+ space in Navi Mumbai celebrating queer culture, identity, and expression. Rooted in the idea of “gharana” (a lineage, a family, a tradition of shared learning), we bring together queer, trans, and non-binary individuals and allies through events, workshops, performances, open mics, and community meetups that foster belonging and visibility. Whether you’re exploring your identity, looking for a queer-friendly community, or wanting to support and learn, you’ll find a safe, inclusive, and affirming space here. Everyone is welcome, just as they are. Follow us or get in touch to learn about upcoming events and ways to get involved.
-          </p>
+          <div className="text-black/55 text-lg leading-relaxed max-w-xl space-y-5">
+            <p>
+              Queer Gharana is a community for LGBTQIA+ people, founded in Navi Mumbai on 30 May 2026.
+            </p>
+            <p>
+              We are a space built around the idea of a chosen family: a place where queer people can exist openly, share their thoughts, make friends, and belong without having to look beyond their own communities to find connection.
+            </p>
+            <p>
+              Our vision is a world where every queer person, regardless of their age, background or stage of coming out, has a safe space, a community and a chosen family within reach.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Mission + Values */}
       <section className="border-b border-black">
         <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="p-7 lg:p-10 border-b lg:border-b-0 lg:border-r border-black reveal">
+          <div className="p-7 lg:p-10 border-b lg:border-b-0 lg:border-r border-black reveal space-y-5">
             <p className="text-xs font-bold tracking-widest uppercase text-black/30 mb-6"
               style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-              Our community
+              Our Community
             </p>
             <p className="text-black/70 leading-relaxed mb-5">
-              Queer Gharana brings queer, trans, and non-binary people and allies together to celebrate queer culture, identity, and expression in a safe, inclusive, and affirming space.
+              Queer Gharana is a private, application-based, member-first community. Unlike collectives that primarily centre around public events and social gatherings, we focus on building a community where members can form lasting connections and friendships.
             </p>
             <p className="text-black/70 leading-relaxed">
-              Through community gatherings, we create opportunities for belonging, visibility, connection, shared learning, and ways to get involved.
+              Our community is for LGBTQIA+ individuals, with a core audience of 16 to 27-year-olds and older members welcome as well. Membership is application-based, with each application reviewed by the co-founders to help maintain a safe and trusted space.
+            </p>
+            <p className="text-black/70 leading-relaxed">
+              We bring people together through shared interests and experiences, from book clubs and karaoke to creative activities, outings and conversations.
             </p>
           </div>
           <div className="grid grid-cols-2 divide-x divide-y divide-black reveal">
             {[
-              { icon: "🤝", title: "Community-led", body: "A welcoming space shaped around community." },
-              { icon: "🔒", title: "Safe & affirming", body: "A queer-friendly space where everyone is welcome." },
-              { icon: "📚", title: "Shared learning", body: "A gharana: a lineage, a family, a tradition of learning together." },
-              { icon: "🌈", title: "Belonging & visibility", body: "Celebrating queer culture, identity, and expression." },
+              { icon: "🤝", title: "Member-first", body: "A private, application-based community." },
+              { icon: "🔒", title: "A trusted space", body: "Each application is reviewed by the co-founders." },
+              { icon: "📚", title: "Shared interests", body: "Book clubs and karaoke, creative activities, outings and conversations." },
+              { icon: "🌈", title: "LGBTQIA+ community", body: "A core audience of 16 to 27-year-olds, with older members welcome as well." },
             ].map((v) => (
               <div key={v.title} className="p-6 hover:bg-[#DB5E81] hover:text-white transition-colors duration-200 group">
                 <div className="text-2xl mb-3">{v.icon}</div>
@@ -73,11 +84,22 @@ export default function AboutPage() {
             className="font-bold text-4xl lg:text-5xl text-black leading-tight mb-8"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
           >
-            The story of Queer Gharana.
+            The Story of Queer Gharana
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] border border-black">
-            <div className="min-h-64 lg:border-r border-black" />
-            <div className="min-h-48 border-t lg:border-t-0 border-black" />
+            <div className="p-6 lg:p-8 lg:border-r border-black space-y-5 text-black/65 leading-relaxed">
+              <p>
+                Queer Gharana began with three people who shared a common realisation: finding a sense of queer community shouldn&apos;t be difficult. For many LGBTQIA+ individuals, finding safe spaces, meeting like-minded people and building meaningful connections can be challenging, particularly when opportunities to do so are limited.
+              </p>
+              <p>
+                The three co-founders met at a Pride event in Mumbai in January 2026. Through their own experiences, they recognised that queer community shouldn&apos;t be limited to meeting people at occasional events and gatherings; there was a need for something more lasting, where people could build friendships, develop relationships and find a community they could consistently be part of. What started as a shared conversation came to life as Queer Gharana on 30 May 2026, in Navi Mumbai.
+              </p>
+            </div>
+            <div className="p-6 lg:p-8 border-t lg:border-t-0 border-black text-black/65 leading-relaxed">
+              <p>
+                What began in one place is only the beginning. We hope to take Queer Gharana beyond its roots, bringing more LGBTQIA+ people together and creating opportunities for them to find the friendships, relationships and sense of community that inspired us to start Queer Gharana in the first place.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -116,13 +138,20 @@ export default function AboutPage() {
               </p>
               <h2 className="font-bold text-4xl text-black leading-snug"
                 style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-                What is a gharana?
+                What Gharana Means
               </h2>
             </div>
             <div className="reveal space-y-5 text-black/65 leading-relaxed">
-              <p>“Gharana” means a lineage, a family, a tradition of shared learning.</p>
-              <p>Queer Gharana brings people together through events, workshops, performances, open mics, and community meetups that foster belonging, visibility, and connection.</p>
-              <p>Whether you are exploring your identity, looking for a queer-friendly community, or wanting to support and learn, everyone is welcome here, just as they are.</p>
+              <p>
+                The word gharana traditionally refers to a lineage or house, a family bound by shared traditions, values and experiences.
+              </p>
+              <p>
+                For us, it represents something a little different: a chosen family. A home we find, rather than one we&apos;re born into. A place where we can exist without having to explain ourselves, and where relationships are built on mutual respect, trust and understanding.
+              </p>
+              <p>
+                We may come from different backgrounds and have different stories, but Gharana is where those stories come together.
+              </p>
+              <p className="font-bold text-black">A chosen home. A place to belong.</p>
             </div>
           </div>
         </div>
@@ -134,22 +163,40 @@ export default function AboutPage() {
           <div className="flex items-end justify-between mb-8 pb-4 border-b border-black">
             <h2 className="font-bold text-4xl lg:text-5xl text-black leading-none"
               style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-              Ways to connect.
+              Ways to Connect
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 border border-black">
             {[
-              { title: "Events", body: "Come together and connect with the Queer Gharana community." },
-              { title: "Workshops", body: "Make space for shared learning and expression." },
-              { title: "Performances", body: "Celebrate queer culture and creativity." },
-              { title: "Open mics", body: "Share voices and expression in a welcoming space." },
-              { title: "Community meetups", body: "Build belonging and connection with others." },
+              {
+                title: "Become a Member",
+                body: "Interested in joining Queer Gharana? Fill out our registration form to become a member. All registrations are reviewed by our co-founders.",
+                link: {
+                  href: "https://docs.google.com/forms/d/e/1FAIpQLSfqHSL-yOQJNPjbBlrMqibWm53XNX8XulgUTOJhMtEwA4yRYQ/viewform?usp=header",
+                  text: "Register ↗",
+                  external: true,
+                },
+              },
+              {
+                title: "Attend Our Gatherings",
+                body: "From book clubs and creative activities to karaoke and outings, our gatherings give members opportunities to connect beyond the digital space.",
+                link: null,
+              },
+              {
+                title: "Collaborate With Us",
+                body: "Have an initiative, an event idea or a project you'd like to work on with us? Reach out to explore a collaboration.",
+                link: {
+                  href: "/contact",
+                  text: "Contact us →",
+                  external: false,
+                },
+              },
             ].map((item, i, items) => (
               <div
                 key={item.title}
                 className={`reveal p-6 hover:bg-[#DB5E81] transition-colors duration-200 group ${
-                  i % 3 !== 2 ? "border-r border-black" : ""
-                } ${i < items.length - 3 ? "border-b border-black" : ""}`}
+                  i < items.length - 1 ? "border-b sm:border-b-0 sm:border-r border-black" : ""
+                }`}
               >
                 <div className="w-12 h-12 rounded-sm bg-black group-hover:bg-white flex items-center justify-center mb-4 transition-colors">
                   <span className="text-white group-hover:text-[#DB5E81] font-bold text-sm transition-colors">
@@ -161,9 +208,56 @@ export default function AboutPage() {
                   {item.title}
                 </h3>
                 <p className="text-sm text-black/60 group-hover:text-white/80 leading-relaxed">{item.body}</p>
+                {item.link && (
+                  item.link.external ? (
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-4 text-sm font-semibold text-black group-hover:text-white underline underline-offset-4"
+                    >
+                      {item.link.text}
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.link.href}
+                      className="inline-block mt-4 text-sm font-semibold text-black group-hover:text-white underline underline-offset-4"
+                    >
+                      {item.link.text}
+                    </Link>
+                  )
+                )}
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-12 lg:py-20 border-t border-black bg-[#fafafa]">
+        <div className="max-w-screen-xl mx-auto px-5 lg:px-10 text-center reveal">
+          <h2
+            className="font-bold text-4xl lg:text-5xl text-black leading-tight mb-4"
+            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          >
+            Stay Connected
+          </h2>
+          <p className="text-black/65 leading-relaxed max-w-2xl mx-auto mb-6">
+            Follow us on Instagram for community updates, upcoming gatherings and everything happening at Queer Gharana.
+          </p>
+          <a
+            href="https://www.instagram.com/queer.gharana/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex btn-mag btn-filled text-sm"
+          >
+            Follow us on Instagram ↗
+          </a>
+          <p
+            className="font-bold text-2xl lg:text-3xl text-[#DB5E81] mt-10"
+            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          >
+            Find your people. Find your place. Find your Gharana.
+          </p>
         </div>
       </section>
     </div>

@@ -40,7 +40,7 @@ export default function HomePage() {
                   className="font-bold leading-[0.9] tracking-[-0.04em] text-black"
                   style={{
                     fontFamily: "'Clash Display', system-ui, sans-serif",
-                    fontSize: "clamp(3.5rem, 10vw, 9rem)",
+                    fontSize: "clamp(2.75rem, 10vw, 9rem)",
                   }}
                 >
                   Queer<br />
@@ -126,7 +126,7 @@ export default function HomePage() {
                 cta: "Explore events →",
               },
             ].map((col) => (
-              <div key={col.num} className="reveal p-8 lg:p-10 flex flex-col gap-6 group hover:bg-[#DB5E81] transition-colors duration-300">
+              <div key={col.num} className="reveal p-6 sm:p-8 lg:p-10 flex flex-col gap-6 group hover:bg-[#DB5E81] transition-colors duration-300">
                 <div className="flex items-center justify-between">
                   <span
                     className="text-xs font-bold text-black/25 group-hover:text-white/50 tracking-widest"
@@ -184,12 +184,12 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━━━ EVENTS — planning update ━━━━━━ */}
-      <section className="py-20 lg:py-28 border-b border-black bg-white">
+      <section className="py-14 lg:py-28 border-b border-black bg-white">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           {/* Section label */}
           <div className="flex items-end justify-between mb-12 pb-4 border-b border-black">
             <h2
-              className="font-bold text-5xl lg:text-6xl tracking-tight text-black leading-none"
+              className="font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-black leading-none"
               style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
             >
               Upcoming{" "}
@@ -205,7 +205,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="reveal border border-black bg-[#fafafa] p-8 lg:p-10">
+          <div className="reveal border border-black bg-[#fafafa] p-6 sm:p-8 lg:p-10">
             <p
               className="text-[#DB5E81] text-xs font-bold tracking-widest uppercase mb-4"
               style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
@@ -238,7 +238,7 @@ export default function HomePage() {
       <section className="border-b border-black overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {/* Left — black bg */}
-          <div className="bg-black p-10 lg:p-16 flex flex-col justify-between gap-10 min-h-[400px] reveal">
+          <div className="bg-black p-6 sm:p-8 lg:p-16 flex flex-col justify-between gap-8 sm:gap-10 min-h-[340px] lg:min-h-[400px] reveal">
             <div className="flex items-center justify-between">
               <span
                 className="pill text-white border-white/30 text-[10px]"
@@ -273,7 +273,7 @@ export default function HomePage() {
           </div>
 
           {/* Right — future updates */}
-          <div className="bg-[#DB5E81] p-10 lg:p-16 flex flex-col gap-6 justify-center reveal">
+          <div className="bg-[#DB5E81] p-6 sm:p-8 lg:p-16 flex flex-col gap-6 justify-center reveal">
             <p className="text-white/60 text-xs font-bold tracking-widest uppercase"
               style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
               The Library Room updates
@@ -295,12 +295,12 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━━━ BLOGS — masonry-ish editorial grid ━━━━━━ */}
-      <section className="py-20 lg:py-28 border-b border-black bg-white">
+      <section className="py-14 lg:py-28 border-b border-black bg-white">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <div className="flex items-end justify-between mb-12 pb-4 border-b border-black">
             <div>
               <h2
-                className="font-bold text-5xl lg:text-6xl tracking-tight text-black leading-none"
+                className="font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-black leading-none"
                 style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
               >
                 Stories{" "}
@@ -380,7 +380,7 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━━━ RESOURCES — icon grid ━━━━━━ */}
-      <section className="py-20 lg:py-28 border-b border-black bg-[#fafafa]">
+      <section className="py-14 lg:py-28 border-b border-black bg-[#fafafa]">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20 items-start">
             {/* Label */}
@@ -438,7 +438,7 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━━━ JOIN CTA — full bleed ━━━━━━ */}
-      <section className="bg-black relative overflow-hidden py-24 lg:py-36">
+      <section className="bg-black relative overflow-hidden py-16 lg:py-36">
         {/* Pink radial glow */}
         <div
           aria-hidden="true"

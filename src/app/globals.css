@@ -138,6 +138,14 @@
     cursor: pointer;
     user-select: none;
   }
+  .btn-mag.hidden {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .btn-mag.hidden.sm\:inline-flex {
+      display: inline-flex;
+    }
+  }
   .btn-mag:hover { transform: scale(1.04); }
   .btn-mag:active { transform: scale(0.97); }
 
@@ -180,5 +188,12 @@
     border: none;
     border-top: 1.5px solid #000;
     margin: 0;
+  }
+
+  @media (max-width: 1023px) {
+    main h1.font-black:not(.text-5xl) {
+      font-size: clamp(1.875rem, 7vw, 2.5rem);
+      line-height: 1.1;
+    }
   }
 }

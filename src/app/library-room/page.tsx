@@ -13,7 +13,7 @@ export default function LibraryRoomPage() {
       {/* Hero — split black/pink */}
       <section className="border-b border-black">
         <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="bg-black p-10 lg:p-20 flex flex-col justify-between min-h-[420px] reveal">
+          <div className="bg-black p-6 sm:p-8 lg:p-20 flex flex-col justify-between min-h-[340px] lg:min-h-[420px] reveal">
             <span className="pill text-white/50 border-white/20 text-[10px] self-start">
               Sub-brand ✦ Queer Gharana
             </span>
@@ -33,12 +33,12 @@ export default function LibraryRoomPage() {
 
           {/* Current book */}
           {currentBook && (
-            <div className="bg-[#DB5E81] p-10 lg:p-20 flex flex-col gap-6 justify-center reveal">
+            <div className="bg-[#DB5E81] p-6 sm:p-8 lg:p-20 flex flex-col gap-6 justify-center reveal">
               <p className="text-white/60 text-xs font-bold tracking-widest uppercase"
                 style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
                 This month — {currentBook.month}
               </p>
-              <div className="flex gap-6 items-start">
+              <div className="flex gap-4 sm:gap-6 items-start">
                 <div className="w-28 aspect-[2/3] bg-black/20 border-2 border-white/20 rounded-sm flex items-end p-3 flex-shrink-0 shadow-[6px_6px_0_rgba(0,0,0,0.2)]">
                   <p className="text-white text-[10px] font-bold leading-tight">{currentBook.title}</p>
                 </div>
@@ -64,7 +64,7 @@ export default function LibraryRoomPage() {
       </section>
 
       {/* How to join */}
-      <section className="py-16 lg:py-20 border-b border-black bg-white">
+      <section className="py-12 lg:py-20 border-b border-black bg-white">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <p className="text-xs font-bold tracking-widest uppercase text-black/30 mb-8"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
@@ -76,7 +76,7 @@ export default function LibraryRoomPage() {
               { n: "02", title: "Read the book", body: "Each month's pick announced in advance — grab it from your library, bookstore, or e-reader.", href: null, cta: null },
               { n: "03", title: "Show up", body: "Monthly online session (~2 hours). Discuss, question, connect. No prep required.", href: "/events", cta: "See sessions →" },
             ].map((s) => (
-              <div key={s.n} className="reveal p-8 lg:p-10">
+              <div key={s.n} className="reveal p-6 sm:p-8 lg:p-10">
                 <p className="font-bold text-4xl text-[#DB5E81]/20 mb-4"
                   style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
                   {s.n}
@@ -99,7 +99,7 @@ export default function LibraryRoomPage() {
       </section>
 
       {/* Past picks */}
-      <section className="py-16 lg:py-20 bg-[#fafafa]">
+      <section className="py-12 lg:py-20 bg-[#fafafa]">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <div className="flex items-end justify-between mb-8 pb-4 border-b border-black">
             <h2 className="font-bold text-3xl lg:text-4xl text-black"

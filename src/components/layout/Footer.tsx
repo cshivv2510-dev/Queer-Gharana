@@ -181,7 +181,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`${s.label} (opens in a new tab)`}
                     title={s.label}
-                    className="w-8 h-8 border border-white/20 flex items-center justify-center text-white/50 hover:border-[#DB5E81] hover:text-[#DB5E81] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DB5E81] focus-visible:ring-offset-2 focus-visible:ring-offset-black transition-colors"
+                    className="w-10 h-10 md:w-8 md:h-8 border border-white/20 flex items-center justify-center text-white/50 hover:border-[#DB5E81] hover:text-[#DB5E81] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DB5E81] focus-visible:ring-offset-2 focus-visible:ring-offset-black transition-colors"
                   >
                     <SocialIcon icon={s.icon} />
                   </a>

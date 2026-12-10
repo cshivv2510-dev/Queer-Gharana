@@ -76,9 +76,9 @@ export default function ContactPage() {
                     className={`group flex items-center gap-4 p-5 hover:bg-[#DB5E81] transition-colors duration-200 ${i < methods.length - 1 ? "border-b border-black" : ""}`}
                   >
                     <span className="text-2xl flex-shrink-0">{m.icon}</span>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs text-black/40 group-hover:text-white/60">{m.label}</p>
-                      <p className="font-semibold text-black group-hover:text-white">{m.value}</p>
+                      <p className="font-semibold text-black group-hover:text-white break-words">{m.value}</p>
                     </div>
                     <span className="ml-auto text-black/20 group-hover:text-white/60 text-lg">→</span>
                   </a>
