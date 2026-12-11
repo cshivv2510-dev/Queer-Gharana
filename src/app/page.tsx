@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { featuredPosts } from "@/lib/data/blogs";
 import { resourceCategories } from "@/lib/data/resources";
 
 export const metadata: Metadata = {
@@ -53,7 +52,7 @@ export default function HomePage() {
               {/* Right column — CTA */}
               <div className="flex flex-col justify-end gap-8 pb-1 lg:pl-16 lg:w-72">
                 <p className="text-black/55 text-sm leading-relaxed">
-                  Queer Gharana is an inclusive, community-led LGBTQIA+ space in Navi Mumbai for queer, trans, and non-binary people and allies. We come together through events, workshops, performances, open mics, and community meetups to build belonging, visibility, and connection. Everyone is welcome, just as they are.
+                  Queer Gharana is an inclusive, community-led LGBTQIA+ space in Navi Mumbai where queer people and allies can find connection and belonging.
                 </p>
                 <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
                   <Link href="/resources" className="btn-mag btn-filled text-center text-sm">
@@ -81,6 +80,33 @@ export default function HomePage() {
                 {item}
               </span>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━━━━ COMMUNITY INTRODUCTION ━━━━━━ */}
+      <section className="py-16 lg:py-20 border-b border-black bg-[#fafafa]">
+        <div className="max-w-screen-xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 lg:gap-20 items-start">
+          <p
+            className="text-[#DB5E81] text-xs font-bold tracking-widest uppercase"
+            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          >
+            A shared way of learning
+          </p>
+          <div>
+            <h2
+              className="font-bold text-4xl lg:text-5xl text-black leading-tight mb-6"
+              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+            >
+              What does{" "}
+              <span style={{ WebkitTextStroke: "2px #000", color: "transparent" }}>
+                Gharana
+              </span>{" "}
+              mean?
+            </h2>
+            <p className="text-black/60 text-base leading-relaxed max-w-3xl">
+              Gharana means a lineage, a family, and a tradition of shared learning. Queer Gharana is an LGBTQIA+ community in Navi Mumbai, built around the idea of chosen family—a place where queer people can connect, form friendships, and belong.
+            </p>
           </div>
         </div>
       </section>
@@ -152,33 +178,6 @@ export default function HomePage() {
                 </Link>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━━━━ COMMUNITY INTRODUCTION ━━━━━━ */}
-      <section className="py-16 lg:py-20 border-b border-black bg-[#fafafa]">
-        <div className="max-w-screen-xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 lg:gap-20 items-start">
-          <p
-            className="text-[#DB5E81] text-xs font-bold tracking-widest uppercase"
-            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-          >
-            A shared way of learning
-          </p>
-          <div>
-            <h2
-              className="font-bold text-4xl lg:text-5xl text-black leading-tight mb-6"
-              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-            >
-              What does{" "}
-              <span style={{ WebkitTextStroke: "2px #000", color: "transparent" }}>
-                Gharana
-              </span>{" "}
-              mean?
-            </h2>
-            <p className="text-black/60 text-base leading-relaxed max-w-3xl">
-              Gharana means a lineage, a family, and a tradition of shared learning. Queer Gharana is a community-led space in Navi Mumbai where queer, trans, and non-binary people and allies come together to celebrate queer culture, identity, and expression—and build belonging, visibility, and connection.
-            </p>
           </div>
         </div>
       </section>
@@ -294,91 +293,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ━━━━━━ BLOGS — masonry-ish editorial grid ━━━━━━ */}
-      <section className="py-14 lg:py-28 border-b border-black bg-white">
-        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
-          <div className="flex items-end justify-between mb-12 pb-4 border-b border-black">
-            <div>
-              <h2
-                className="font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-black leading-none"
-                style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-              >
-                Stories{" "}
-                <span style={{ WebkitTextStroke: "2px #000", color: "transparent" }}>worth</span>
-                {" "}reading.
-              </h2>
-              <p className="text-black/50 text-sm mt-4">
-                Featured writing on queer identity, community, and culture.
-              </p>
-            </div>
-            <Link href="/blogs" className="hidden sm:inline-flex btn-mag btn-outline text-sm">
-              All stories →
-            </Link>
-          </div>
-
-          {/* Featured post — big */}
-          {featuredPosts[0] && (
-            <Link
-              href={`/blogs/${featuredPosts[0].slug}`}
-              className="reveal group block border border-black hover:shadow-[4px_4px_0_#DB5E81] transition-all duration-300 mb-6"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-2">
-                {/* Left — category block */}
-                <div className="bg-[#fafafa] p-8 lg:p-12 border-b lg:border-b-0 lg:border-r border-black flex flex-col gap-4">
-                  <span className="pill text-[#DB5E81] border-[#DB5E81] text-[10px]">
-                    {featuredPosts[0].category}
-                  </span>
-                  <h3
-                    className="font-bold text-2xl lg:text-3xl text-black group-hover:text-[#DB5E81] transition-colors leading-snug"
-                    style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                  >
-                    {featuredPosts[0].title}
-                  </h3>
-                </div>
-                {/* Right — excerpt */}
-                <div className="p-8 lg:p-12 flex flex-col justify-between gap-6">
-                  <p className="text-black/60 text-sm leading-relaxed line-clamp-3">
-                    {featuredPosts[0].excerpt}
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-[#DB5E81] flex items-center justify-center text-white text-[10px] font-bold">
-                        {featuredPosts[0].author.name.split(" ").map((n) => n[0]).join("")}
-                      </div>
-                      <span className="text-xs text-black/50">{featuredPosts[0].author.name}</span>
-                    </div>
-                    <span className="text-xs text-black/30">{featuredPosts[0].readingTime} min</span>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          )}
-
-          {/* Other posts — 2-col */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border border-black divide-x divide-black">
-            {featuredPosts.slice(1, 3).map((post) => (
-              <Link
-                key={post.id}
-                href={`/blogs/${post.slug}`}
-                className="reveal group p-8 hover:bg-[#fafafa] transition-colors duration-200 flex flex-col gap-4"
-              >
-                <span className="pill text-[#DB5E81] border-[#DB5E81] text-[10px]">{post.category}</span>
-                <h3
-                  className="font-bold text-xl text-black group-hover:text-[#DB5E81] transition-colors leading-snug"
-                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                >
-                  {post.title}
-                </h3>
-                <p className="text-sm text-black/50 leading-relaxed line-clamp-2 flex-1">{post.excerpt}</p>
-                <span className="text-sm font-semibold text-[#DB5E81]" style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-                  Read →
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ━━━━━━ RESOURCES — icon grid ━━━━━━ */}
       <section className="py-14 lg:py-28 border-b border-black bg-[#fafafa]">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
@@ -399,10 +313,10 @@ export default function HomePage() {
                 </span>
               </h2>
               <p className="text-black/55 text-sm leading-relaxed mb-8">
-                Browse listings for mental health, legal support, and safe spaces. Please confirm current details directly with each provider.
+                Explore categories for mental health, legal support, and safe spaces.
               </p>
               <Link href="/resources/directory" className="btn-mag btn-filled text-sm">
-                Browse the directory →
+                Explore resource categories →
               </Link>
             </div>
 
@@ -426,13 +340,34 @@ export default function HomePage() {
                     >
                       {cat.label}
                     </h3>
-                    <p className="text-xs text-black/50 group-hover:text-white/70 transition-colors leading-relaxed">
-                      {cat.description}
-                    </p>
                   </div>
                 </Link>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ━━━━━━ BLOGS — masonry-ish editorial grid ━━━━━━ */}
+      <section className="py-14 lg:py-28 border-b border-black bg-white">
+        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
+          <div className="flex items-end justify-between mb-12 pb-4 border-b border-black">
+            <div>
+              <h2
+                className="font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-black leading-none"
+                style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+              >
+                Stories{" "}
+                <span style={{ WebkitTextStroke: "2px #000", color: "transparent" }}>worth</span>
+                {" "}reading.
+              </h2>
+              <p className="text-black/50 text-sm mt-4">
+                Featured writing on queer identity, community, and culture.
+              </p>
+            </div>
+            <Link href="/blogs" className="hidden sm:inline-flex btn-mag btn-outline text-sm">
+              All stories →
+            </Link>
           </div>
         </div>
       </section>
