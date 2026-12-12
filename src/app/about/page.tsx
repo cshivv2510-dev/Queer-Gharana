@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import MeetTheTeam from "@/components/about/MeetTheTeam";
 
 export const metadata: Metadata = {
   title: "About Queer Gharana",
@@ -25,16 +27,40 @@ export default function AboutPage() {
             A chosen<br />
             <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>family.</span>
           </h1>
-          <div className="text-black/55 text-lg leading-relaxed max-w-xl space-y-5">
-            <p>
-              Queer Gharana is a community for LGBTQIA+ people, founded in Navi Mumbai on 30 May 2026.
-            </p>
-            <p>
-              We are a space built around the idea of a chosen family: a place where queer people can exist openly, share their thoughts, make friends, and belong without having to look beyond their own communities to find connection.
-            </p>
-            <p>
-              Our vision is a world where every queer person, regardless of their age, background or stage of coming out, has a safe space, a community and a chosen family within reach.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_minmax(320px,1fr)] gap-10 lg:gap-16 items-center">
+            <div className="text-black/55 text-lg leading-relaxed max-w-xl space-y-5">
+              <p>
+                Queer Gharana is a community for LGBTQIA+ people, founded in Navi Mumbai on 30 May 2026.
+              </p>
+              <p>
+                We are a space built around the idea of a chosen family: a place where queer people can exist openly, share their thoughts, make friends, and belong without having to look beyond their own communities to find connection.
+              </p>
+              <p>
+                Our vision is a world where every queer person, regardless of their age, background or stage of coming out, has a safe space, a community and a chosen family within reach.
+              </p>
+            </div>
+            <div className="mx-auto lg:mx-0 w-full max-w-lg flex flex-col items-center">
+              <div className="relative w-28 sm:w-32 lg:w-36 aspect-square">
+                <Image
+                  src="/Queer-Gharana/queer-gharana-logo.png"
+                  alt="Queer Gharana logo"
+                  fill
+                  sizes="(max-width: 640px) 112px, (max-width: 1024px) 128px, 144px"
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
+              <div className="relative mt-3 w-full h-36 sm:h-40 lg:h-44">
+                <Image
+                  src="/Queer-Gharana/QG_text.png"
+                  alt="Queer Gharana name logo"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 420px"
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -78,25 +104,28 @@ export default function AboutPage() {
       </section>
 
       {/* The story of Queer Gharana */}
-      <section className="py-12 lg:py-20 border-b border-black bg-white">
+      <section className="py-12 lg:py-20 border-b border-black bg-black">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <h2
-            className="font-bold text-4xl lg:text-5xl text-black leading-tight mb-8"
+            className="font-bold text-4xl lg:text-5xl leading-tight mb-8"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
           >
-            The Story of Queer Gharana
+            <span className="text-white">The Story of </span>
+            <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>
+              Queer Gharana
+            </span>
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] border border-black">
-            <div className="p-6 lg:p-8 lg:border-r border-black space-y-5 text-black/65 leading-relaxed">
-              <p>
+          <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] border border-white/30">
+            <div className="p-6 lg:p-8 lg:border-r border-white/30 space-y-5 leading-relaxed">
+              <p className="text-white/85">
                 Queer Gharana began with three people who shared a common realisation: finding a sense of queer community shouldn&apos;t be difficult. For many LGBTQIA+ individuals, finding safe spaces, meeting like-minded people and building meaningful connections can be challenging, particularly when opportunities to do so are limited.
               </p>
-              <p>
+              <p className="text-white/85">
                 The three co-founders met at a Pride event in Mumbai in January 2026. Through their own experiences, they recognised that queer community shouldn&apos;t be limited to meeting people at occasional events and gatherings; there was a need for something more lasting, where people could build friendships, develop relationships and find a community they could consistently be part of. What started as a shared conversation came to life as Queer Gharana on 30 May 2026, in Navi Mumbai.
               </p>
             </div>
-            <div className="p-6 lg:p-8 border-t lg:border-t-0 border-black text-black/65 leading-relaxed">
-              <p>
+            <div className="p-6 lg:p-8 border-t lg:border-t-0 border-white/30 leading-relaxed">
+              <p className="text-white/85">
                 What began in one place is only the beginning. We hope to take Queer Gharana beyond its roots, bringing more LGBTQIA+ people together and creating opportunities for them to find the friendships, relationships and sense of community that inspired us to start Queer Gharana in the first place.
               </p>
             </div>
@@ -106,25 +135,7 @@ export default function AboutPage() {
 
       {/* Meet the team */}
       <section className="py-12 lg:py-20 border-b border-black bg-[#fafafa]">
-        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
-          <h2
-            className="font-bold text-4xl lg:text-5xl text-black leading-tight mb-8"
-            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-          >
-            Meet the team.
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3].map((card) => (
-              <div
-                key={card}
-                className="reveal border border-black hover:bg-[#DB5E81] transition-colors duration-200 group"
-              >
-                <div className="aspect-[4/3] bg-white border-b border-black group-hover:bg-white transition-colors" />
-                <div className="min-h-40 p-6" />
-              </div>
-            ))}
-          </div>
-        </div>
+        <MeetTheTeam />
       </section>
 
       {/* What Gharana means */}
