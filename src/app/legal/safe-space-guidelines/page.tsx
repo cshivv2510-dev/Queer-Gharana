@@ -10,21 +10,21 @@ export const metadata: Metadata = {
 export default function SafeSpaceGuidelinesPage() {
   return (
     <>
-      <section className="bg-[#FDF8F9] py-14 lg:py-20">
+      <section className="bg-black border-b border-black py-14 lg:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#DB5E81]/10 text-[#DB5E81] text-xs font-display font-semibold mb-5">
             Community standards
           </span>
-          <h1 className="font-display font-black text-black mb-4">
+          <h1 className="font-display font-black text-white mb-4">
             Safe Space Guidelines
           </h1>
-          <p className="text-lg text-black/65 font-body leading-relaxed">
+          <p className="text-lg text-white/65 font-body leading-relaxed">
             Queer Gharana is committed to being a space where every queer
             person can show up as themselves without fear. These guidelines
             exist to make that real — not as rules, but as commitments we make
             to each other.
           </p>
-          <p className="text-sm text-black/40 font-body mt-4">Last updated: August 2026</p>
+          <p className="text-sm text-white/40 font-body mt-4">Last updated: August 2026</p>
         </div>
       </section>
 

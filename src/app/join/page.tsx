@@ -51,7 +51,7 @@ export default function JoinPage() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-20">
+      <section className="py-16 lg:py-20 bg-[#fafafa]">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Benefits */}

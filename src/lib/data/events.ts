@@ -128,4 +128,3 @@ export const events: Event[] = [
 
 export const upcomingEvents = events.filter((e) => !e.isPast);
 export const pastEvents = events.filter((e) => e.isPast);
-export const featuredEvents = events.filter((e) => e.isFeatured && !e.isPast);

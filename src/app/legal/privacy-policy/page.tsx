@@ -45,14 +45,14 @@ export default function PrivacyPolicyPage() {
 
   return (
     <>
-      <section className="bg-[#FDF8F9] py-14 lg:py-20">
+      <section className="bg-black border-b border-black py-14 lg:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display font-black text-black mb-4">Privacy Policy</h1>
-          <p className="text-lg text-black/65 font-body leading-relaxed max-w-xl">
+          <h1 className="font-display font-black text-white mb-4">Privacy Policy</h1>
+          <p className="text-lg text-white/65 font-body leading-relaxed max-w-xl">
             We take your privacy seriously. This page explains what data we
             collect, how we use it, and your rights.
           </p>
-          <p className="text-sm text-black/40 font-body mt-4">Last updated: August 2026</p>
+          <p className="text-sm text-white/40 font-body mt-4">Last updated: August 2026</p>
         </div>
       </section>
 

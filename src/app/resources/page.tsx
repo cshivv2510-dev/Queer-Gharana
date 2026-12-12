@@ -10,20 +10,20 @@ export const metadata: Metadata = {
 export default function ResourcesPage() {
   return (
     <div style={{ fontFamily: "'Satoshi', system-ui, sans-serif" }}>
-      <section className="border-b border-black py-20 lg:py-28 bg-white">
+      <section className="border-b border-black py-20 lg:py-28 bg-black">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <p className="text-[#DB5E81] text-xs font-bold tracking-[0.2em] uppercase mb-6"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
             You&apos;re not alone
           </p>
           <h1
-            className="font-bold text-black leading-[0.9] tracking-[-0.04em] mb-8"
+            className="font-bold text-white leading-[0.9] tracking-[-0.04em] mb-8"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif", fontSize: "clamp(2.5rem, 7vw, 7rem)" }}
           >
             Find support &amp;{" "}
             <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>resources.</span>
           </h1>
-          <p className="text-black/55 text-base leading-relaxed max-w-lg mb-8">
+          <p className="text-white/55 text-base leading-relaxed max-w-lg mb-8">
             Everything here is curated by the community, updated regularly, chosen with care.
           </p>
           <Link href="/resources/directory" className="btn-mag btn-filled text-sm inline-flex">

@@ -14,13 +14,13 @@ export default function SafeSpacesPage() {
 
   return (
     <>
-      <section className="bg-[#FDF8F9] py-14 lg:py-20">
+      <section className="bg-black border-b border-black py-14 lg:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-4xl mb-4">🏡</div>
-          <h1 className="font-display font-black text-black mb-4">
+          <h1 className="font-display font-black text-white mb-4">
             Safe Spaces
           </h1>
-          <p className="text-lg text-black/65 font-body leading-relaxed max-w-2xl">
+          <p className="text-lg text-white/65 font-body leading-relaxed max-w-2xl">
             Physical drop-in centres, queer-friendly cafés, and digital
             communities where you can exist without performance.
           </p>

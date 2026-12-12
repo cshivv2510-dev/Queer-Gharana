@@ -36,12 +36,12 @@ export default function DirectoryPage() {
 
   return (
     <>
-      <section className="bg-[#FDF8F9] py-14 lg:py-20">
+      <section className="bg-black border-b border-black py-14 lg:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display font-black text-black mb-4">
+          <h1 className="font-display font-black text-white mb-4">
             Resource Directory
           </h1>
-          <p className="text-lg text-black/65 font-body leading-relaxed max-w-2xl mb-8">
+          <p className="text-lg text-white/65 font-body leading-relaxed max-w-2xl mb-8">
             Search across all our curated LGBTQ+ affirming resources — mental
             health, legal support, and safe spaces.
           </p>

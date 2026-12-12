@@ -8,11 +8,10 @@ import { usePathname } from "next/navigation";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Resources", href: "/resources" },
   { label: "Events", href: "/events" },
   { label: "Library Room", href: "/library-room" },
-  { label: "Blogs", href: "/blogs" },
+  { label: "Resources", href: "/resources" },
+  { label: "About", href: "/about" },
 ];
 
 export default function Header() {

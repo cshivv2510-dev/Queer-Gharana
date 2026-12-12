@@ -44,7 +44,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </div>
 
-      <article className="py-14 lg:py-20">
+      <article className="py-14 lg:py-20 bg-[#fafafa]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Category + reading time */}
           <div className="flex flex-wrap items-center gap-3 mb-6">

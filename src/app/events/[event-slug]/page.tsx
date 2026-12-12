@@ -57,7 +57,7 @@ export default async function EventDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <article className="py-14 lg:py-20">
+      <article className="py-14 lg:py-20 bg-[#fafafa]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-2 mb-6">
             <span className="px-2.5 py-1 rounded-full bg-[#DB5E81]/10 text-[#DB5E81] text-xs font-display font-semibold">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { currentBook } from "@/lib/data/books";
 import { resourceCategories } from "@/lib/data/resources";
 
 export const metadata: Metadata = {
@@ -52,7 +54,7 @@ export default function HomePage() {
               {/* Right column — CTA */}
               <div className="flex flex-col justify-end gap-8 pb-1 lg:pl-16 lg:w-72">
                 <p className="text-black/55 text-sm leading-relaxed">
-                  Queer Gharana is an inclusive, community-led LGBTQIA+ space in Navi Mumbai where queer people and allies can find connection and belonging.
+                  Queer Gharana is an inclusive, community-led LGBTQIA+ space in Navi Mumbai where queer people can find connection and belonging.
                 </p>
                 <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
                   <Link href="/resources" className="btn-mag btn-filled text-center text-sm">
@@ -86,14 +88,8 @@ export default function HomePage() {
 
       {/* ━━━━━━ COMMUNITY INTRODUCTION ━━━━━━ */}
       <section className="py-16 lg:py-20 border-b border-black bg-[#fafafa]">
-        <div className="max-w-screen-xl mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 lg:gap-20 items-start">
-          <p
-            className="text-[#DB5E81] text-xs font-bold tracking-widest uppercase"
-            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-          >
-            A shared way of learning
-          </p>
-          <div>
+        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
+          <div className="mx-auto max-w-4xl text-center">
             <h2
               className="font-bold text-4xl lg:text-5xl text-black leading-tight mb-6"
               style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
@@ -104,80 +100,16 @@ export default function HomePage() {
               </span>{" "}
               mean?
             </h2>
-            <p className="text-black/60 text-base leading-relaxed max-w-3xl">
+            <p className="text-black/60 text-base leading-relaxed max-w-3xl mx-auto">
               Gharana means a lineage, a family, and a tradition of shared learning. Queer Gharana is an LGBTQIA+ community in Navi Mumbai, built around the idea of chosen family—a place where queer people can connect, form friendships, and belong.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━━━━ WHAT WE DO ━━━━━━ */}
-      <section className="border-b border-black">
-        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 divide-y divide-black md:divide-x lg:divide-y-0">
-            {[
-              {
-                num: "01",
-                title: "Events",
-                body: "Come together as queer, trans, non-binary people and allies.",
-                href: "/events",
-                cta: "Explore events →",
-              },
-              {
-                num: "02",
-                title: "Workshops",
-                body: "Make space for shared learning and creativity.",
-                href: "/events",
-                cta: "Explore events →",
-              },
-              {
-                num: "03",
-                title: "Performances",
-                body: "Celebrate queer culture and expression.",
-                href: "/events",
-                cta: "Explore events →",
-              },
-              {
-                num: "04",
-                title: "Open mics",
-                body: "A space for sharing voices and creative expression.",
-                href: "/events",
-                cta: "Explore events →",
-              },
-              {
-                num: "05",
-                title: "Community meetups",
-                body: "Build connection and belonging together.",
-                href: "/events",
-                cta: "Explore events →",
-              },
-            ].map((col) => (
-              <div key={col.num} className="reveal p-6 sm:p-8 lg:p-10 flex flex-col gap-6 group hover:bg-[#DB5E81] transition-colors duration-300">
-                <div className="flex items-center justify-between">
-                  <span
-                    className="text-xs font-bold text-black/25 group-hover:text-white/50 tracking-widest"
-                    style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                  >
-                    {col.num}
-                  </span>
-                  <span className="text-2xl group-hover:scale-125 transition-transform duration-200">✦</span>
-                </div>
-                <h3
-                  className="font-bold text-3xl text-black group-hover:text-white leading-none"
-                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                >
-                  {col.title}
-                </h3>
-                <p className="text-sm text-black/60 group-hover:text-white/80 leading-relaxed flex-1">{col.body}</p>
-                <Link
-                  href={col.href}
-                  className="text-sm font-semibold text-[#DB5E81] group-hover:text-white underline underline-offset-4"
-                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                >
-                  {col.cta}
-                </Link>
-              </div>
-            ))}
+            <Link
+              href="/about/"
+              className="inline-flex mt-6 text-sm font-semibold text-[#DB5E81] underline underline-offset-4"
+              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+            >
+              Learn More About Us →
+            </Link>
           </div>
         </div>
       </section>
@@ -271,25 +203,46 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Right — future updates */}
-          <div className="bg-[#DB5E81] p-6 sm:p-8 lg:p-16 flex flex-col gap-6 justify-center reveal">
-            <p className="text-white/60 text-xs font-bold tracking-widest uppercase"
-              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-              The Library Room updates
-            </p>
-            <h3
-              className="font-bold text-3xl lg:text-4xl text-white leading-snug"
-              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-            >
-              Next selection: to be announced.
-            </h3>
-            <p className="text-white/80 text-sm leading-relaxed max-w-md">
-              Follow our official channels for news about future book selections and gatherings.
-            </p>
-            <Link href="/contact" className="btn-mag btn-outline border-white text-white hover:bg-white hover:text-[#DB5E81] self-start text-sm">
-              Follow for updates →
-            </Link>
-          </div>
+          {/* Right — current read */}
+          {currentBook && (
+            <div className="bg-[#DB5E81] p-6 sm:p-8 lg:p-16 flex flex-col justify-center reveal">
+              <p
+                className="text-white/70 text-xs font-bold tracking-widest uppercase mb-6"
+                style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+              >
+                CURRENTLY READING
+              </p>
+              <div className="flex flex-col sm:flex-row gap-6 lg:gap-8 items-center sm:items-start">
+                <div className="relative w-28 sm:w-32 lg:w-36 aspect-[2/3] flex-shrink-0 overflow-hidden rounded-brand shadow-[8px_10px_24px_rgba(73,43,53,0.22)] ring-1 ring-white/30">
+                  <Image
+                    src={currentBook.cover}
+                    alt={`${currentBook.title} by ${currentBook.author} cover`}
+                    fill
+                    sizes="(max-width: 640px) 112px, (max-width: 1024px) 128px, 144px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="min-w-0 text-center sm:text-left">
+                  <h3
+                    className="font-bold text-3xl lg:text-4xl text-white leading-tight mb-2"
+                    style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+                  >
+                    {currentBook.title}
+                  </h3>
+                  <p className="text-white/75 text-sm mb-4">by {currentBook.author}</p>
+                  <p className="text-white/85 text-sm leading-relaxed max-w-md mb-6">
+                    {currentBook.blurb}
+                  </p>
+                  <Link
+                    href="/library-room/book-of-the-month/"
+                    className="btn-mag btn-outline border-white text-white hover:bg-white hover:text-[#DB5E81] text-sm"
+                  >
+                    See Current Read →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -321,14 +274,12 @@ export default function HomePage() {
             </div>
 
             {/* Resource tiles */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border border-black">
-              {resourceCategories.map((cat, i) => (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 border border-black divide-y divide-black sm:divide-y-0 sm:divide-x">
+              {resourceCategories.map((cat) => (
                 <Link
                   key={cat.id}
-                  href={cat.slug}
-                  className={`reveal group p-7 flex items-start gap-4 hover:bg-[#DB5E81] transition-colors duration-200 border-black ${
-                    i % 2 === 0 && i < resourceCategories.length - 1 ? "border-r" : ""
-                  } ${i < resourceCategories.length - 2 ? "border-b" : ""}`}
+                  href={`${cat.slug}/`}
+                  className="reveal group p-7 flex items-start sm:flex-col sm:justify-center sm:items-center gap-4 sm:text-center hover:bg-[#DB5E81] transition-colors duration-200 border-black"
                 >
                   <span className="text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-200">
                     {cat.icon}
@@ -344,30 +295,6 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━━━━ BLOGS — masonry-ish editorial grid ━━━━━━ */}
-      <section className="py-14 lg:py-28 border-b border-black bg-white">
-        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
-          <div className="flex items-end justify-between mb-12 pb-4 border-b border-black">
-            <div>
-              <h2
-                className="font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-black leading-none"
-                style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-              >
-                Stories{" "}
-                <span style={{ WebkitTextStroke: "2px #000", color: "transparent" }}>worth</span>
-                {" "}reading.
-              </h2>
-              <p className="text-black/50 text-sm mt-4">
-                Featured writing on queer identity, community, and culture.
-              </p>
-            </div>
-            <Link href="/blogs" className="hidden sm:inline-flex btn-mag btn-outline text-sm">
-              All stories →
-            </Link>
           </div>
         </div>
       </section>
@@ -410,10 +337,7 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="btn-mag btn-filled text-base"
             >
-              Join the Gharana →
-            </Link>
-            <Link href="/about" className="btn-mag btn-outline text-white border-white text-base hover:bg-white hover:text-black">
-              About us
+              Join Gharana →
             </Link>
           </div>
         </div>

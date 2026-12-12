@@ -144,7 +144,6 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
-export const featuredPosts = blogPosts.filter((p) => p.isFeatured);
 
 export const categories: BlogCategory[] = [
   "Terminology & Guides",

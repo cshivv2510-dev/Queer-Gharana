@@ -9,21 +9,21 @@ export default function ContactPage() {
 
   return (
     <div style={{ fontFamily: "'Satoshi', system-ui, sans-serif" }}>
-      <section className="border-b border-black py-16 lg:py-24 bg-white">
+      <section className="border-b border-black py-16 lg:py-24 bg-black">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <p className="text-[#DB5E81] text-xs font-bold tracking-[0.2em] uppercase mb-6"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
             Get in touch
           </p>
-          <h1 className="font-bold text-black leading-[0.9] tracking-[-0.04em]"
+          <h1 className="font-bold text-white leading-[0.9] tracking-[-0.04em]"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif", fontSize: "clamp(2.5rem, 7vw, 6rem)" }}>
             Say{" "}
-            <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>hello.</span>
+            <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent", fontFamily: "'Clash Display', system-ui, sans-serif" }}>hello.</span>
           </h1>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20">
+      <section className="py-16 lg:py-20 bg-[#fafafa]">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Form */}

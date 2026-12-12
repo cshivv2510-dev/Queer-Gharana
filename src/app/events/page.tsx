@@ -12,23 +12,23 @@ export default function EventsPage() {
   return (
     <div style={{ fontFamily: "'Satoshi', system-ui, sans-serif" }}>
       {/* Hero */}
-      <section className="border-b border-black py-20 lg:py-28 bg-white">
+      <section className="border-b border-black py-20 lg:py-28 bg-black">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <p className="text-[#DB5E81] text-xs font-bold tracking-[0.2em] uppercase mb-6"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
             What&apos;s on
           </p>
           <h1
-            className="font-bold text-black leading-[0.9] tracking-[-0.04em]"
+            className="font-bold text-white leading-[0.9] tracking-[-0.04em]"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif", fontSize: "clamp(3rem, 9vw, 8rem)" }}
           >
-            Events.
+            <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>Events.</span>
           </h1>
         </div>
       </section>
 
       {/* Upcoming */}
-      <section className="py-16 lg:py-20 border-b border-black bg-white">
+      <section className="py-16 lg:py-20 border-b border-black bg-[#fafafa]">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <p className="text-xs font-bold tracking-widest uppercase text-black/30 mb-8"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>

@@ -96,10 +96,10 @@ export default function Footer() {
       style={{ fontFamily: "'Satoshi', system-ui, sans-serif" }}
       aria-label="Site footer"
     >
-      {/* Top strip — newsletter */}
+      {/* Top strip — stay in the loop */}
       <div className="border-b border-white/10">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10 py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 items-center">
             <div>
               <p
                 className="text-[#DB5E81] text-xs font-bold tracking-[0.2em] uppercase mb-2"
@@ -111,32 +111,25 @@ export default function Footer() {
                 className="font-bold text-2xl lg:text-3xl text-white leading-tight"
                 style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
               >
-                Stay in the loop with Queer Gharana.
+                Stay in the Loop
               </h2>
             </div>
 
-            <div className="max-w-md w-full">
-              {/* TODO: Connect a real newsletter provider before enabling sign-ups. */}
-              <div className="flex gap-0 w-full border border-white/20" aria-describedby="newsletter-status">
-                <input
-                  type="email"
-                  placeholder="Sign-ups coming soon"
-                  aria-label="Newsletter sign-up is not available yet"
-                  disabled
-                  className="flex-1 min-w-0 bg-transparent px-4 py-3 text-sm text-white placeholder-white/50 outline-none cursor-not-allowed"
-                />
-                <button
-                  type="button"
-                  disabled
-                  className="px-5 py-3 bg-[#DB5E81] text-white/80 text-sm font-semibold whitespace-nowrap border-l border-white/10 cursor-not-allowed"
-                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                >
-                  Coming soon
-                </button>
-              </div>
-              <p id="newsletter-status" className="text-white/50 text-xs mt-3">
-                Newsletter sign-ups aren&apos;t available yet. Follow us on social media for updates.
-              </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://www.instagram.com/queer.gharana/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-mag btn-filled text-sm"
+              >
+                Follow on Instagram ↗
+              </a>
+              <a href="mailto:queergharana@gmail.com" className="btn-mag btn-outline border-white text-white text-sm hover:bg-white hover:text-black">
+                Email Us
+              </a>
+              <Link href="/contact" className="btn-mag btn-outline border-white text-white text-sm hover:bg-white hover:text-black">
+                Contact
+              </Link>
             </div>
           </div>
         </div>

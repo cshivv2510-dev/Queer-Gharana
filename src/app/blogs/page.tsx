@@ -17,10 +17,10 @@ export default function BlogsPage() {
 
   return (
     <>
-      <section className="bg-[#FDF8F9] py-14 lg:py-20">
+      <section className="bg-black border-b border-black py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display font-black text-black mb-4">The Vault</h1>
-          <p className="text-lg text-black/65 font-body leading-relaxed max-w-2xl">
+          <h1 className="font-display font-black text-white mb-4">The Vault</h1>
+          <p className="text-lg text-white/65 font-body leading-relaxed max-w-2xl">
             Essays, guides, history, and personal writing — queer stories that
             deserve to be told and read.
           </p>
