@@ -87,7 +87,7 @@ export default function SafeSpaceGuidelinesPage() {
                 safety@queergharana.in
               </a>
               {" "}or via our{" "}
-              <Link href="/contact" className="text-[#DB5E81] hover:underline">contact form</Link>.
+              <Link href="/contact" className="font-semibold text-black underline decoration-[#DB5E81] decoration-2 underline-offset-4 hover:text-[#DB5E81]">contact form</Link>.
             </p>
           </div>
         </div>

@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
           <div className="mt-12 p-5 rounded-brand-lg bg-[#FDF8F9] border border-black/8">
             <p className="text-sm text-black/60 font-body">
               Questions about this policy?{" "}
-              <Link href="/contact" className="text-[#DB5E81] hover:underline">
+              <Link href="/contact" className="font-semibold text-black underline decoration-[#DB5E81] decoration-2 underline-offset-4 hover:text-[#DB5E81]">
                 Contact us
               </Link>{" "}
               or email{" "}

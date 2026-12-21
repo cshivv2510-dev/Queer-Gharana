@@ -39,20 +39,23 @@ const teamMembers: TeamMember[] = [
     ],
   },
   {
-    name: "K. D.",
-    role: "Library Club co-head",
-    initials: "KD",
+    name: "N. (he/him)",
+    role: "Library Room Head | Queer Gharana",
+    initials: "N",
     description: [
-      "The weirdo kid with all the Ideas that makes your events fun. in this character lie slight irrationality and eccentricity; But also is the walls of an empty room.",
-      "Hoping QG is a place where minds alike meet and grow together.",
+      "N developed his love for reading at a young age, with Geronimo Stilton and Enid Blyton's works. He now likes reading and discussing intersectional literature, and hopes to share his love for the art with others, while also getting deeper into it himself through the Club",
+      "Outside of QG, he likes studying art of all kinds, going out exploring, making food and stuff for friends and himself, all while petting fat cats along the way :).",
+
     ],
   },
   {
-    name: ".",
-    role: "Library Club co-head",
-    initials: "?",
-    description: [],
-    placeholder: true,
+    name: "K. D.",
+    role: "Library Room Team | Queer Gharana",
+    initials: "KD",
+    description: [
+      "The weirdo kid with all the Ideas that makes your events fun. In this character lie slight irrationality and eccentricity; But also is the walls of an empty room.",
+      "Hoping QG is a place where minds alike meet and grow together.",
+    ],
   },
 ];
 

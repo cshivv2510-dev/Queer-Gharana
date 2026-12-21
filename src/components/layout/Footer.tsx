@@ -100,7 +100,7 @@ export default function Footer() {
       <div className="border-b border-white/10">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10 py-10">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 items-center">
-            <div>
+            <div className="text-center lg:text-left">
               <p
                 className="text-[#DB5E81] text-xs font-bold tracking-[0.2em] uppercase mb-2"
                 style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
@@ -115,7 +115,7 @@ export default function Footer() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap justify-center lg:justify-end gap-2.5 sm:gap-3">
               <a
                 href="https://www.instagram.com/queer.gharana/"
                 target="_blank"
@@ -124,11 +124,11 @@ export default function Footer() {
               >
                 Follow on Instagram ↗
               </a>
-              <a href="mailto:queergharana@gmail.com" className="btn-mag btn-outline border-white text-white text-sm hover:bg-white hover:text-black">
+              <a href="mailto:queergharana@gmail.com" className="btn-mag btn-filled border-2 border-[#DB5E81] bg-[#DB5E81] text-white text-xs px-3 py-2.5 min-w-24 inline-flex items-center justify-center sm:text-sm sm:px-5 sm:py-3 sm:min-w-28 hover:bg-[#C24A6B] hover:border-[#C24A6B]">
                 Email Us
               </a>
-              <Link href="/contact" className="btn-mag btn-outline border-white text-white text-sm hover:bg-white hover:text-black">
-                Contact
+              <Link href="/contact" className="btn-mag btn-filled border-2 border-[#DB5E81] bg-[#DB5E81] text-white text-xs px-3 py-2.5 min-w-24 inline-flex items-center justify-center sm:text-sm sm:px-5 sm:py-3 sm:min-w-28 hover:bg-[#C24A6B] hover:border-[#C24A6B]">
+                Contact Us
               </Link>
             </div>
           </div>

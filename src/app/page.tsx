@@ -33,21 +33,21 @@ export default function HomePage() {
         </div>
 
         {/* Main headline */}
-        <div className="flex-1 flex items-center">
-          <div className="max-w-screen-xl mx-auto px-5 lg:px-10 w-full py-10 lg:py-0">
+        <div className="flex-1 flex items-start">
+          <div className="max-w-screen-xl mx-auto px-5 lg:px-10 w-full py-12 lg:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-0 items-end">
               <div>
                 <h1
                   className="font-bold leading-[0.9] tracking-[-0.04em] text-black"
                   style={{
                     fontFamily: "'Clash Display', system-ui, sans-serif",
-                    fontSize: "clamp(2.75rem, 10vw, 9rem)",
+                    fontSize: "clamp(2.5rem, 7vw, 7rem)",
                   }}
                 >
-                  Queer<br />
-                  <span className="text-outline" style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>
-                    Gharana
-                  </span>.
+                  Many identities,<br />
+                  <span className="text-outline block mt-1 sm:mt-2" style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>
+                    one home.
+                  </span>
                 </h1>
               </div>
 
@@ -57,11 +57,16 @@ export default function HomePage() {
                   Queer Gharana is an inclusive, community-led LGBTQIA+ space in Navi Mumbai where queer people can find connection and belonging.
                 </p>
                 <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
-                  <Link href="/resources" className="btn-mag btn-filled text-center text-sm">
-                    Find Resources ↗
+                  <Link
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSfqHSL-yOQJNPjbBlrMqibWm53XNX8XulgUTOJhMtEwA4yRYQ/viewform?usp=header"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-mag btn-filled text-center text-sm"
+                  >
+                    Join Now
                   </Link>
-                  <Link href="/events" className="btn-mag btn-outline text-center text-sm">
-                    See Events
+                  <Link href="/events/" className="btn-mag btn-outline text-center text-sm">
+                    Events
                   </Link>
                 </div>
 
@@ -300,7 +305,7 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━━━ JOIN CTA — full bleed ━━━━━━ */}
-      <section className="bg-black relative overflow-hidden py-16 lg:py-36">
+      <section className="bg-black relative overflow-hidden py-12 sm:py-16 lg:py-36">
         {/* Pink radial glow */}
         <div
           aria-hidden="true"
@@ -310,13 +315,13 @@ export default function HomePage() {
 
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10 text-center relative reveal">
           <p
-            className="text-[#DB5E81] text-xs font-bold tracking-[0.25em] uppercase mb-6"
+            className="text-[#DB5E81] text-xs font-bold tracking-[0.25em] uppercase mb-5 sm:mb-6"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
           >
             The door is always open
           </p>
           <h2
-            className="font-bold text-white leading-[0.9] tracking-tight mb-8"
+            className="font-bold text-white leading-[0.9] tracking-tight mb-6 sm:mb-8"
             style={{
               fontFamily: "'Clash Display', system-ui, sans-serif",
               fontSize: "clamp(2.5rem, 7vw, 6rem)",
@@ -327,7 +332,7 @@ export default function HomePage() {
               your people?
             </span>
           </h2>
-          <p className="text-white/50 text-base mb-10 max-w-md mx-auto leading-relaxed">
+          <p className="text-white/50 text-sm sm:text-base mb-7 sm:mb-10 max-w-md mx-auto leading-relaxed">
             Follow us or get in touch to learn about upcoming events and ways to get involved.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import MeetTheTeam from "@/components/about/MeetTheTeam";
 
@@ -27,8 +26,8 @@ export default function AboutPage() {
             A chosen<br />
             <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>family.</span>
           </h1>
-          <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_minmax(320px,1fr)] gap-10 lg:gap-16 items-center">
-            <div className="text-black/55 text-lg leading-relaxed max-w-xl space-y-5">
+          <div className="max-w-3xl">
+            <div className="text-black/55 text-lg leading-relaxed space-y-5">
               <p>
                 Queer Gharana is a community for LGBTQIA+ people, founded in Navi Mumbai on 30 May 2026.
               </p>
@@ -38,28 +37,6 @@ export default function AboutPage() {
               <p>
                 Our vision is a world where every queer person, regardless of their age, background or stage of coming out, has a safe space, a community and a chosen family within reach.
               </p>
-            </div>
-            <div className="mx-auto lg:mx-0 w-full max-w-lg flex flex-col items-center">
-              <div className="relative w-28 sm:w-32 lg:w-36 aspect-square">
-                <Image
-                  src="/Queer-Gharana/queer-gharana-logo.png"
-                  alt="Queer Gharana logo"
-                  fill
-                  sizes="(max-width: 640px) 112px, (max-width: 1024px) 128px, 144px"
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
-              <div className="relative mt-3 w-full h-36 sm:h-40 lg:h-44">
-                <Image
-                  src="/Queer-Gharana/QG_text.png"
-                  alt="Queer Gharana name logo"
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 420px"
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
             </div>
           </div>
         </div>
@@ -115,20 +92,16 @@ export default function AboutPage() {
               Queer Gharana
             </span>
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] border border-white/30">
-            <div className="p-6 lg:p-8 lg:border-r border-white/30 space-y-5 leading-relaxed">
-              <p className="text-white/85">
-                Queer Gharana began with three people who shared a common realisation: finding a sense of queer community shouldn&apos;t be difficult. For many LGBTQIA+ individuals, finding safe spaces, meeting like-minded people and building meaningful connections can be challenging, particularly when opportunities to do so are limited.
-              </p>
-              <p className="text-white/85">
-                The three co-founders met at a Pride event in Mumbai in January 2026. Through their own experiences, they recognised that queer community shouldn&apos;t be limited to meeting people at occasional events and gatherings; there was a need for something more lasting, where people could build friendships, develop relationships and find a community they could consistently be part of. What started as a shared conversation came to life as Queer Gharana on 30 May 2026, in Navi Mumbai.
-              </p>
-            </div>
-            <div className="p-6 lg:p-8 border-t lg:border-t-0 border-white/30 leading-relaxed">
-              <p className="text-white/85">
-                What began in one place is only the beginning. We hope to take Queer Gharana beyond its roots, bringing more LGBTQIA+ people together and creating opportunities for them to find the friendships, relationships and sense of community that inspired us to start Queer Gharana in the first place.
-              </p>
-            </div>
+          <div className="max-w-3xl space-y-5 leading-relaxed">
+            <p className="text-white/85">
+              Queer Gharana began with three people who shared a common realisation: finding a sense of queer community shouldn&apos;t be difficult. For many LGBTQIA+ individuals, finding safe spaces, meeting like-minded people and building meaningful connections can be challenging, particularly when opportunities to do so are limited.
+            </p>
+            <p className="text-white/85">
+              The three co-founders met at a Pride event in Mumbai in January 2026. Through their own experiences, they recognised that queer community shouldn&apos;t be limited to meeting people at occasional events and gatherings; there was a need for something more lasting, where people could build friendships, develop relationships and find a community they could consistently be part of. What started as a shared conversation came to life as Queer Gharana on 30 May 2026, in Navi Mumbai.
+            </p>
+            <p className="text-white/85">
+              What began in one place is only the beginning. We hope to take Queer Gharana beyond its roots, bringing more LGBTQIA+ people together and creating opportunities for them to find the friendships, relationships and sense of community that inspired us to start Queer Gharana in the first place.
+            </p>
           </div>
         </div>
       </section>
@@ -225,7 +198,7 @@ export default function AboutPage() {
                       href={item.link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block mt-4 text-sm font-semibold text-black group-hover:text-white underline underline-offset-4"
+                      className="inline-block mt-4 text-sm font-semibold text-black underline decoration-[#DB5E81] decoration-2 underline-offset-4 group-hover:text-black"
                     >
                       {item.link.text}
                     </a>
