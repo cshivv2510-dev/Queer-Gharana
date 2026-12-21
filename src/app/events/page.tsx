@@ -1,6 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { upcomingEvents, pastEvents } from "@/lib/data/events";
+import {
+  officialArchiveClassifications,
+  unofficialEvents,
+  upcomingEvents,
+  pastEvents,
+  nextUpcomingEvent,
+} from "@/lib/data/events";
+import {
+  EventPhotoGallery,
+  OfficialEventCard,
+  EventPoster,
+} from "@/components/events/EventScrapbook";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -8,18 +19,31 @@ export const metadata: Metadata = {
     "Queer Gharana’s inclusive LGBTQIA+ space in Navi Mumbai brings people together through queer events, workshops, performances, open mics, and community meetups.",
 };
 
+function formatFeaturedDate(date: string): string {
+  return new Date(`${date}T12:00:00`).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
 export default function EventsPage() {
+  const remainingUpcomingEvents = upcomingEvents.filter(
+    (event) => event.id !== nextUpcomingEvent?.id
+  );
+
   return (
     <div style={{ fontFamily: "'Satoshi', system-ui, sans-serif" }}>
-      {/* Hero */}
-      <section className="border-b border-black py-20 lg:py-28 bg-black">
+      <section className="border-b border-black bg-black py-16 lg:py-24">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
-          <p className="text-[#DB5E81] text-xs font-bold tracking-[0.2em] uppercase mb-6"
-            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
+          <p
+            className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-[#DB5E81]"
+            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          >
             What&apos;s on
           </p>
           <h1
-            className="font-bold text-white leading-[0.9] tracking-[-0.04em]"
+            className="font-bold leading-[0.9] tracking-[-0.04em] text-white"
             style={{ fontFamily: "'Clash Display', system-ui, sans-serif", fontSize: "clamp(3rem, 9vw, 8rem)" }}
           >
             <span style={{ WebkitTextStroke: "2px #DB5E81", color: "transparent" }}>Events.</span>
@@ -27,104 +51,164 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Upcoming */}
-      <section className="py-16 lg:py-20 border-b border-black bg-[#fafafa]">
-        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
-          <p className="text-xs font-bold tracking-widest uppercase text-black/30 mb-8"
-            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-            {upcomingEvents.length > 0 ? `Coming up — ${upcomingEvents.length} events` : "Upcoming events"}
-          </p>
-          {upcomingEvents.length > 0 ? (
-            <div className="flex flex-col divide-y divide-black/10">
-              {upcomingEvents.map((event, i) => (
-                <Link
-                  key={event.id}
-                  href={`/events/${event.slug}`}
-                  className="reveal group flex flex-col sm:flex-row sm:items-center gap-4 py-6 hover:bg-[#fafafa] -mx-5 px-5 transition-colors"
+      {nextUpcomingEvent && (
+        <section className="border-b border-black bg-[#DB5E81] py-10 lg:py-14">
+          <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
+            <div className="mb-6 flex items-center gap-3">
+              <p
+                className="text-xs font-bold uppercase tracking-[0.18em] text-white/70"
+                style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+              >
+                Upcoming Event
+              </p>
+              <span className="-rotate-2 rounded-full border-2 border-white bg-white px-3 py-1 text-[10px] font-semibold text-[#DB5E81]">
+                Next up
+              </span>
+            </div>
+            <article className="group grid max-w-5xl grid-cols-1 gap-5 rounded-brand-lg border-2 border-white/30 bg-white/95 p-4 shadow-[6px_6px_0_rgba(0,0,0,0.12)] lg:grid-cols-[minmax(180px,260px)_minmax(0,1fr)] lg:p-6">
+              <Link href={`/events/${nextUpcomingEvent.slug}/`} aria-label={`View ${nextUpcomingEvent.title}`} className="block">
+                <EventPoster event={nextUpcomingEvent} />
+              </Link>
+              <div className="flex flex-col justify-center">
+                <span className="mb-3 w-fit rounded-full border border-[#DB5E81]/30 bg-white px-3 py-1 text-[10px] font-display font-semibold uppercase tracking-[0.12em] text-[#DB5E81]">
+                  {nextUpcomingEvent.status === "confirmed" ? "Confirmed" : "Upcoming"}
+                </span>
+                <h2
+                  className="text-3xl font-bold leading-tight text-black sm:text-4xl"
+                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
                 >
-                  <span
-                    className="text-[#DB5E81] font-bold text-xs tracking-widest w-6 shrink-0"
-                    style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="flex-1 min-w-0">
-                    <h3
-                      className="font-bold text-xl text-black group-hover:text-[#DB5E81] transition-colors"
-                      style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                    >
-                      {event.title}
-                    </h3>
-                    <p className="text-sm text-black/50 mt-1 line-clamp-1">{event.description}</p>
-                  </div>
-                  <div className="flex items-center gap-4 text-xs text-black/40 shrink-0">
-                    <span>{event.date}</span>
-                    <span className="hidden sm:block">{event.location}</span>
-                    <span className={`pill ${event.isOnline ? "text-green-700 border-green-700" : "text-black/40 border-black/20"}`}>
-                      {event.isOnline ? "Online" : "In-person"}
-                    </span>
-                  </div>
-                  <span className="text-black/20 group-hover:text-[#DB5E81] ml-2 text-xl transition-colors">→</span>
-                </Link>
+                  {nextUpcomingEvent.title}
+                </h2>
+                <p className="mt-3 text-sm font-semibold text-[#DB5E81]">
+                  {formatFeaturedDate(nextUpcomingEvent.date)}
+                </p>
+                <p className="mt-1 text-sm text-black/55">{nextUpcomingEvent.location}</p>
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-black/65">
+                  {nextUpcomingEvent.description}
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+      )}
+
+      {pastEvents.length > 0 && (
+        <section className="border-b border-black bg-[#FCF7F9] py-14 lg:py-20">
+          <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
+            <div className="mb-8 flex items-end justify-between gap-6">
+              <div>
+                <p
+                  className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#DB5E81]"
+                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+                >
+                  From the archive
+                </p>
+                <h2
+                  className="font-bold text-4xl leading-tight text-black lg:text-5xl"
+                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+                >
+                  Official Events
+                </h2>
+              </div>
+              <span className="-rotate-2 rounded-full border-2 border-[#DB5E81] bg-white px-4 py-2 text-xs font-semibold text-[#DB5E81] shadow-[3px_3px_0_rgba(219,94,129,0.18)]">
+                {pastEvents.length} memories
+              </span>
+            </div>
+            <div className="space-y-10">
+              {pastEvents.map((event) => (
+                <div key={event.id}>
+                  <OfficialEventCard event={event} />
+                  {event.gallery?.length ? (
+                    <EventPhotoGallery event={event} photos={event.gallery} />
+                  ) : null}
+                </div>
               ))}
             </div>
-          ) : (
-            <div className="reveal border border-black bg-[#fafafa] p-8 lg:p-10">
+            <div className="mt-10 border-t border-black/10 pt-7">
               <p
-                className="text-[#DB5E81] text-xs font-bold tracking-widest uppercase mb-4"
+                className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-black/45"
                 style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
               >
-                Currently planning
+                Official archive
               </p>
-              <h2
-                className="font-bold text-2xl lg:text-3xl text-black mb-3"
-                style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-              >
-                We&apos;re planning what&apos;s next.
-              </h2>
-              <p className="text-black/55 text-sm leading-relaxed max-w-2xl mb-6">
-                There are no confirmed upcoming event dates yet. Follow our official social channels for announcements when plans are ready.
-              </p>
-              <Link href="/contact" className="btn-mag btn-filled text-sm">
-                Follow us for updates →
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                {officialArchiveClassifications.map((name) => (
+                  <span
+                    key={name}
+                    className="-rotate-[0.5deg] rounded-full border border-[#DB5E81]/25 bg-white px-3 py-1.5 text-xs text-black/60"
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
             </div>
-          )}
+          </div>
+        </section>
+      )}
+
+      <section className="border-b border-black bg-[#FDF4F7] py-14 lg:py-20">
+        <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
+          <p
+            className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#DB5E81]"
+            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          >
+            Community-led
+          </p>
+          <h2
+            className="mb-6 font-bold text-4xl leading-tight text-black lg:text-5xl"
+            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          >
+            Unofficial Gatherings
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {unofficialEvents.map((name, index) => (
+              <div
+                key={name}
+                className="rotate-[0.75deg] border border-black/10 bg-white p-5 text-center shadow-[4px_5px_14px_rgba(73,43,53,0.08)"
+                style={{ transform: `rotate(${index % 2 === 0 ? "-1deg" : "1deg"})` }}
+              >
+                <p
+                  className="font-bold text-lg text-black"
+                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+                >
+                  {name}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Past events */}
-      {pastEvents.length > 0 && (
-        <section className="py-16 lg:py-20 border-b border-black bg-[#fafafa]">
+      {remainingUpcomingEvents.length > 0 && (
+        <section className="border-b border-black bg-[#FCF7F9] py-14 lg:py-20">
           <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
-            <p className="text-xs font-bold tracking-widest uppercase text-black/30 mb-8"
-              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-              Archive — {pastEvents.length} past events
+            <p
+              className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#DB5E81]"
+              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+            >
+              Upcoming Events
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border border-black">
-              {pastEvents.map((event, i) => (
-                <div
-                  key={event.id}
-                  className={`p-6 opacity-60 border-black ${i % 3 !== 2 ? "border-r" : ""} ${i < pastEvents.length - 3 ? "border-b" : ""}`}
-                >
-                  <span className="pill text-black/30 border-black/20 text-[10px] mb-3 inline-flex">Past</span>
-                  <h3 className="font-bold text-base text-black mb-1"
-                    style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-                    {event.title}
-                  </h3>
-                  <p className="text-xs text-black/45">{event.date} · {event.location}</p>
-                </div>
+            <h2
+              className="mb-8 font-bold text-4xl leading-tight text-black lg:text-5xl"
+              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+            >
+              More to look forward to
+            </h2>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {remainingUpcomingEvents.map((event) => (
+                <OfficialEventCard key={event.id} event={event} />
               ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* Host CTA */}
-      <section className="py-12 bg-black">
-        <div className="max-w-screen-xl mx-auto px-5 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <h2 className="font-bold text-2xl text-white"
-            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
+      <section className="bg-black py-12">
+        <div className="max-w-screen-xl mx-auto flex flex-col items-center justify-between gap-6 px-5 sm:flex-row lg:px-10">
+          <h2
+            className="text-center text-2xl font-bold text-white sm:text-left"
+            style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+          >
             Want to host an event with us?
           </h2>
           <Link href="/contact" className="btn-mag btn-filled shrink-0 text-sm">
