@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { currentBook } from "@/lib/data/books";
+import { nextUpcomingEvent } from "@/lib/data/events";
 import { resourceCategories } from "@/lib/data/resources";
 
 export const metadata: Metadata = {
@@ -17,6 +18,15 @@ const marqueeItems = [
   "Community", "★", "Resources", "✦", "Events", "◆",
   "Book Club", "★", "Stories", "✦", "Safe Spaces", "◆",
 ];
+
+function formatFeaturedDate(date: string) {
+  const eventDate = new Date(`${date}T12:00:00`);
+  return {
+    day: eventDate.toLocaleDateString("en-IN", { day: "2-digit" }),
+    month: eventDate.toLocaleDateString("en-IN", { month: "short" }).toUpperCase(),
+    year: eventDate.toLocaleDateString("en-IN", { year: "numeric" }),
+  };
+}
 
 export default function HomePage() {
   return (
@@ -119,7 +129,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ━━━━━━ EVENTS — planning update ━━━━━━ */}
+      {/* ━━━━━━ FEATURED UPCOMING EVENT ━━━━━━ */}
       <section className="py-14 lg:py-28 border-b border-black bg-white">
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           {/* Section label */}
@@ -134,37 +144,76 @@ export default function HomePage() {
               </span>
             </h2>
             <Link
-              href="/events"
+              href="/events/"
               className="hidden sm:inline-flex btn-mag btn-outline text-sm"
             >
-              Past event archive →
+              Explore Events →
             </Link>
           </div>
 
-          <div className="reveal border border-black bg-[#fafafa] p-6 sm:p-8 lg:p-10">
-            <p
-              className="text-[#DB5E81] text-xs font-bold tracking-widest uppercase mb-4"
-              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-            >
-              Currently planning
-            </p>
-            <h3
-              className="font-bold text-2xl lg:text-3xl text-black mb-3"
-              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-            >
-              We&apos;re planning what&apos;s next.
-            </h3>
-            <p className="text-black/55 text-sm leading-relaxed max-w-2xl mb-6">
-              There are no confirmed upcoming event dates yet. Follow our official social channels for announcements when plans are ready.
-            </p>
-            <Link href="/contact" className="btn-mag btn-filled text-sm">
-              Follow us for updates →
-            </Link>
-          </div>
+          {nextUpcomingEvent && (() => {
+            const featuredDate = formatFeaturedDate(nextUpcomingEvent.date);
+            return (
+              <article className="reveal overflow-hidden border-2 border-black bg-[#FCF7F9] shadow-[8px_8px_0_rgba(199,182,232,0.65)]">
+                <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)]">
+                  <div className="flex min-h-[220px] items-center justify-center border-b-2 border-black bg-[#DB5E81] p-6 text-center sm:min-h-[260px] lg:border-b-0 lg:border-r-2">
+                    <div className="text-white">
+                      <p
+                        className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-white/75"
+                        style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+                      >
+                        Upcoming
+                      </p>
+                      <p
+                        className="text-7xl font-bold leading-none tracking-tight"
+                        style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+                      >
+                        {featuredDate.day}
+                      </p>
+                      <p
+                        className="mt-2 text-sm font-bold tracking-[0.18em]"
+                        style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+                      >
+                        {featuredDate.month} {featuredDate.year}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                    <div className="mb-4 flex flex-wrap items-center gap-2">
+                      <span className="rounded-full border border-[#DB5E81]/30 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#DB5E81]">
+                        Workshop
+                      </span>
+                      <span className="rounded-full border border-[#C7B6E8] bg-[#C7B6E8]/25 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-black/60">
+                        {nextUpcomingEvent.location}
+                      </span>
+                    </div>
+                    <h3
+                      className="mb-4 text-3xl font-bold leading-tight text-black sm:text-4xl lg:text-5xl"
+                      style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+                    >
+                      {nextUpcomingEvent.title}
+                    </h3>
+                    <p className="mb-7 max-w-2xl text-sm leading-7 text-black/65 sm:text-base">
+                      {nextUpcomingEvent.description}
+                    </p>
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <Link href={`/events/${nextUpcomingEvent.slug}/`} className="btn-mag btn-filled text-center text-sm">
+                        View Event →
+                      </Link>
+                      <Link href="/events/" className="btn-mag btn-outline text-center text-sm">
+                        Explore Events →
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })()}
 
           <div className="mt-8 sm:hidden">
-            <Link href="/events" className="btn-mag btn-outline w-full justify-center text-sm">
-              Past event archive →
+            <Link href="/events/" className="btn-mag btn-outline w-full justify-center text-sm">
+              Explore Events →
             </Link>
           </div>
         </div>

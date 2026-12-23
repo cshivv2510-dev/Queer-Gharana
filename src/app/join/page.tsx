@@ -62,7 +62,7 @@ export default function JoinPage() {
               </p>
               <div className="flex flex-col gap-0 border border-black">
                 {[
-                  { icon: "📬", title: "Community newsletter", body: "Curated updates every two weeks — resources, events, blog posts." },
+                  { icon: "📬", title: "Community newsletter", body: "Curated updates every two weeks — resources and events." },
                   { icon: "🎟️", title: "Event access", body: "Early access to RSVPs and invite-only community gatherings." },
                   { icon: "📚", title: "Library Room invites", body: "Monthly book club links and reading guides." },
                 ].map((b, i) => (

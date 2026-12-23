@@ -8,7 +8,6 @@ const cols = [
       { label: "About", href: "/about" },
       { label: "Events", href: "/events" },
       { label: "Resources", href: "/resources" },
-      { label: "Blogs", href: "/blogs" },
     ],
   },
   {

@@ -40,15 +40,6 @@ export const teamMembers: TeamMember[] = [
     twitter: "https://twitter.com",
   },
   {
-    id: "4",
-    name: "Zaid Khan",
-    role: "Content & Blog Editor",
-    pronouns: "he/they",
-    bio: "Zaid edits the Queer Gharana blog and writes about queer Muslim identity, pop culture, and the absurdity of being alive. He thinks clear writing is a form of respect.",
-    photo: "/images/team/zaid.jpg",
-    twitter: "https://twitter.com",
-  },
-  {
     id: "5",
     name: "Divya Pillai",
     role: "Resources & Support Lead",
