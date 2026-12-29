@@ -62,6 +62,7 @@ const teamMembers: TeamMember[] = [
       "The weirdo kid with all the Ideas that makes your events fun. In this character lie slight irrationality and eccentricity; But also is the walls of an empty room.",
       "Hoping QG is a place where minds alike meet and grow together.",
     ],
+    image: "/team/kd.jpg",
   },
 ];
 

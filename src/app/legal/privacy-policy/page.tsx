@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -11,48 +10,63 @@ export default function PrivacyPolicyPage() {
   const sections = [
     {
       title: "Who we are",
-      content: "Queer Gharana is an inclusive LGBTQIA+ community space in Navi Mumbai for queer, trans, and non-binary people and allies. For general enquiries, contact queergharana@gmail.com.",
+      paragraphs: [
+        "Queer Gharana is an inclusive LGBTQIA+ community space in Navi Mumbai for queer, trans, and non-binary people and allies.",
+        "For any questions, concerns, or other communication, contact queergharana@gmail.com.",
+      ],
     },
     {
-      title: "What data we collect",
-      content: "We collect information you provide directly, including:\n\n• Name and email address (when you sign up or contact us)\n• Pronouns and city (optional, provided at signup)\n• Messages you send via our contact form\n\nWe may also collect analytics data (such as page views) through privacy-respecting tools. We do not use invasive tracking or sell any data to third parties.",
+      title: "Information you may share",
+      paragraphs: [
+        "A person may voluntarily share personal information when contacting Queer Gharana by email. This may include their name, email address, pronouns, city, or details about their questions or needs.",
+      ],
     },
     {
-      title: "How we use your data",
-      content: "We use your data to:\n\n• Send the community newsletter and updates you signed up for\n• Respond to your messages\n• Improve our website and resources\n\nWe will never use your data to identify or out you to anyone, including family members, employers, or institutions.",
+      title: "How we use information",
+      paragraphs: [
+        "When someone contacts Queer Gharana, we may use the information they voluntarily share to:",
+      ],
+      bullets: [
+        "Understand community needs.",
+        "Help maintain safety in Queer Gharana's community spaces.",
+      ],
     },
     {
-      title: "Data storage & security",
-      content: "Your data is stored securely. We use industry-standard encryption for data in transit. We retain your data only as long as necessary for the purposes above, or until you ask us to delete it.",
+      title: "Information handling",
+      paragraphs: [
+        "Please share only the information you are comfortable providing. We ask that you avoid sending sensitive information unless it is needed to communicate with us.",
+        "If you would like to ask about information you have shared or request that we delete it, contact queergharana@gmail.com.",
+      ],
     },
     {
       title: "Your rights",
-      content: "You have the right to:\n\n• Access the personal data we hold about you\n• Request correction of inaccurate data\n• Request deletion of your data\n• Withdraw consent for communications at any time (unsubscribe from emails anytime)\n\nTo exercise any of these rights, email us at privacy@queergharana.in.",
-    },
-    {
-      title: "Third-party services",
-      content: "We use third-party services to run Queer Gharana, including hosting (Vercel) and email delivery. These services have their own privacy policies. We do not share your personal information beyond what is necessary to operate these services.",
-    },
-    {
-      title: "Cookies",
-      content: "We may use cookies for basic site functionality. We do not use advertising cookies or third-party tracking cookies. You can disable cookies in your browser settings.",
+      paragraphs: [
+        "You may contact Queer Gharana to:",
+      ],
+      bullets: [
+        "Ask what information you have shared with us.",
+        "Request correction of information you have provided.",
+        "Request deletion of information you have provided.",
+      ],
     },
     {
       title: "Contact",
-      content: "For privacy-related enquiries: privacy@queergharana.in",
+      paragraphs: [
+        "For privacy questions, general enquiries, concerns, or other communication, email queergharana@gmail.com.",
+      ],
     },
   ];
 
   return (
     <>
-      <section className="bg-black border-b border-black py-14 lg:py-20">
+      <section className="bg-black border-b border-black py-10 lg:py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display font-black text-white mb-4">Privacy Policy</h1>
+          <h1 className="font-display font-black text-white mb-4 lg:text-5xl">Privacy Policy</h1>
           <p className="text-lg text-white/65 font-body leading-relaxed max-w-xl">
             We take your privacy seriously. This page explains what data we
             collect, how we use it, and your rights.
           </p>
-          <p className="text-sm text-white/40 font-body mt-4">Last updated: August 2026</p>
+          <p className="text-sm text-white/40 font-body mt-4">Last updated: December 2026</p>
         </div>
       </section>
 
@@ -65,11 +79,18 @@ export default function PrivacyPolicyPage() {
                   {i + 1}. {section.title}
                 </h2>
                 <div className="space-y-3">
-                  {section.content.split("\n\n").map((para, j) => (
-                    <p key={j} className="text-base text-black/70 font-body leading-relaxed whitespace-pre-line">
-                      {para}
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="text-base text-black/70 font-body leading-relaxed">
+                      {paragraph}
                     </p>
                   ))}
+                  {section.bullets && (
+                    <ul className="list-disc space-y-2 pl-5 text-base text-black/70 font-body leading-relaxed">
+                      {section.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 {i < sections.length - 1 && (
                   <div className="mt-8 border-b border-black/6" />
@@ -81,12 +102,9 @@ export default function PrivacyPolicyPage() {
           <div className="mt-12 p-5 rounded-brand-lg bg-[#FDF8F9] border border-black/8">
             <p className="text-sm text-black/60 font-body">
               Questions about this policy?{" "}
-              <Link href="/contact" className="font-semibold text-black underline decoration-[#DB5E81] decoration-2 underline-offset-4 hover:text-[#DB5E81]">
-                Contact us
-              </Link>{" "}
-              or email{" "}
-              <a href="mailto:privacy@queergharana.in" className="text-[#DB5E81] hover:underline">
-                privacy@queergharana.in
+              Email{" "}
+              <a href="mailto:queergharana@gmail.com" className="text-[#DB5E81] hover:underline">
+                queergharana@gmail.com
               </a>
               .
             </p>
