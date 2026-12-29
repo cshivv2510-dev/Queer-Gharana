@@ -36,24 +36,44 @@ export default function ResourcesPage() {
         <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-black border-t-0">
             {resourceCategories.map((cat, i) => (
-              <Link
-                key={cat.id}
-                href={cat.slug}
-                className={`reveal group p-8 lg:p-10 flex flex-col gap-4 hover:bg-[#DB5E81] transition-colors duration-200 border-black ${
-                  i % 3 !== 2 ? "border-r" : ""
-                } ${i < resourceCategories.length - 3 ? "border-b" : ""}`}
-              >
-                <span className="text-4xl group-hover:scale-110 transition-transform duration-200">{cat.icon}</span>
-                <h2 className="font-bold text-2xl text-black group-hover:text-white"
-                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-                  {cat.label}
-                </h2>
-                <p className="text-sm text-black/55 group-hover:text-white/80 leading-relaxed flex-1">{cat.description}</p>
-                <span className="text-sm font-semibold text-[#DB5E81] group-hover:text-white"
-                  style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
-                  Explore →
-                </span>
-              </Link>
+              cat.id === "legal" ? (
+                <div
+                  key={cat.id}
+                  className={`reveal p-8 lg:p-10 flex flex-col gap-4 border-black ${
+                    i % 3 !== 2 ? "border-r" : ""
+                  } ${i < resourceCategories.length - 3 ? "border-b" : ""}`}
+                >
+                  <span className="text-4xl">{cat.icon}</span>
+                  <h2 className="font-bold text-2xl text-black"
+                    style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
+                    {cat.label}
+                  </h2>
+                  <p className="text-sm text-black/55 leading-relaxed flex-1">{cat.description}</p>
+                  <p className="text-sm font-semibold text-[#DB5E81]"
+                    style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
+                    Legal spaces coming soon
+                  </p>
+                </div>
+              ) : (
+                <Link
+                  key={cat.id}
+                  href={cat.slug}
+                  className={`reveal group p-8 lg:p-10 flex flex-col gap-4 hover:bg-[#DB5E81] transition-colors duration-200 border-black ${
+                    i % 3 !== 2 ? "border-r" : ""
+                  } ${i < resourceCategories.length - 3 ? "border-b" : ""}`}
+                >
+                  <span className="text-4xl group-hover:scale-110 transition-transform duration-200">{cat.icon}</span>
+                  <h2 className="font-bold text-2xl text-black group-hover:text-white"
+                    style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
+                    {cat.label}
+                  </h2>
+                  <p className="text-sm text-black/55 group-hover:text-white/80 leading-relaxed flex-1">{cat.description}</p>
+                  <span className="text-sm font-semibold text-[#DB5E81] group-hover:text-white"
+                    style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}>
+                    Explore →
+                  </span>
+                </Link>
+              )
             ))}
           </div>
         </div>

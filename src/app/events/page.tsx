@@ -67,7 +67,7 @@ export default function EventsPage() {
             </div>
             <article className="group grid max-w-5xl grid-cols-1 gap-5 rounded-brand-lg border-2 border-white/30 bg-white/95 p-4 shadow-[6px_6px_0_rgba(0,0,0,0.12)] lg:grid-cols-[minmax(180px,260px)_minmax(0,1fr)] lg:p-6">
               <Link href={`/events/${nextUpcomingEvent.slug}/`} aria-label={`View ${nextUpcomingEvent.title}`} className="block">
-                <EventPoster event={nextUpcomingEvent} />
+                <EventPoster event={nextUpcomingEvent} priority />
               </Link>
               <div className="flex flex-col justify-center">
                 <span className="mb-3 w-fit rounded-full border border-[#DB5E81]/30 bg-white px-3 py-1 text-[10px] font-display font-semibold uppercase tracking-[0.12em] text-[#DB5E81]">
@@ -86,8 +86,48 @@ export default function EventsPage() {
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-black/65">
                   {nextUpcomingEvent.description}
                 </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    href={`/events/${nextUpcomingEvent.slug}/`}
+                    className="btn-mag btn-outline text-sm"
+                  >
+                    View Event Details →
+                  </Link>
+                  <a
+                    href={nextUpcomingEvent.rsvpLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-mag btn-filled text-sm"
+                  >
+                    Register Now →
+                  </a>
+                </div>
               </div>
             </article>
+          </div>
+        </section>
+      )}
+
+      {remainingUpcomingEvents.length > 0 && (
+        <section className="border-b border-black bg-white py-14 lg:py-20">
+          <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
+            <p
+              className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#DB5E81]"
+              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+            >
+              Upcoming Events
+            </p>
+            <h2
+              className="mb-8 font-bold text-4xl leading-tight text-black lg:text-5xl"
+              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
+            >
+              More to look forward to
+            </h2>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {remainingUpcomingEvents.map((event) => (
+                <OfficialEventCard key={event.id} event={event} />
+              ))}
+            </div>
           </div>
         </section>
       )}
@@ -178,30 +218,6 @@ export default function EventsPage() {
           </div>
         </div>
       </section>
-
-      {remainingUpcomingEvents.length > 0 && (
-        <section className="border-b border-black bg-[#FCF7F9] py-14 lg:py-20">
-          <div className="max-w-screen-xl mx-auto px-5 lg:px-10">
-            <p
-              className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#DB5E81]"
-              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-            >
-              Upcoming Events
-            </p>
-            <h2
-              className="mb-8 font-bold text-4xl leading-tight text-black lg:text-5xl"
-              style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-            >
-              More to look forward to
-            </h2>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {remainingUpcomingEvents.map((event) => (
-                <OfficialEventCard key={event.id} event={event} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="bg-black py-12">
         <div className="max-w-screen-xl mx-auto flex flex-col items-center justify-between gap-6 px-5 sm:flex-row lg:px-10">

@@ -19,15 +19,6 @@ const marqueeItems = [
   "Book Club", "★", "Stories", "✦", "Safe Spaces", "◆",
 ];
 
-function formatFeaturedDate(date: string) {
-  const eventDate = new Date(`${date}T12:00:00`);
-  return {
-    day: eventDate.toLocaleDateString("en-IN", { day: "2-digit" }),
-    month: eventDate.toLocaleDateString("en-IN", { month: "short" }).toUpperCase(),
-    year: eventDate.toLocaleDateString("en-IN", { year: "numeric" }),
-  };
-}
-
 export default function HomePage() {
   return (
     <div style={{ fontFamily: "'Satoshi', system-ui, sans-serif" }}>
@@ -152,31 +143,18 @@ export default function HomePage() {
           </div>
 
           {nextUpcomingEvent && (() => {
-            const featuredDate = formatFeaturedDate(nextUpcomingEvent.date);
             return (
               <article className="reveal overflow-hidden border-2 border-black bg-[#FCF7F9] shadow-[8px_8px_0_rgba(199,182,232,0.65)]">
                 <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)]">
-                  <div className="flex min-h-[220px] items-center justify-center border-b-2 border-black bg-[#DB5E81] p-6 text-center sm:min-h-[260px] lg:border-b-0 lg:border-r-2">
-                    <div className="text-white">
-                      <p
-                        className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-white/75"
-                        style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                      >
-                        Upcoming
-                      </p>
-                      <p
-                        className="text-7xl font-bold leading-none tracking-tight"
-                        style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                      >
-                        {featuredDate.day}
-                      </p>
-                      <p
-                        className="mt-2 text-sm font-bold tracking-[0.18em]"
-                        style={{ fontFamily: "'Clash Display', system-ui, sans-serif" }}
-                      >
-                        {featuredDate.month} {featuredDate.year}
-                      </p>
-                    </div>
+                  <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden border-b-2 border-black bg-[#DB5E81] p-4 sm:min-h-[260px] lg:min-h-[360px] lg:border-b-0 lg:border-r-2">
+                    <Image
+                      src="/Queer-Gharana/events/QUEER_INSIDE_OUT.png"
+                      alt="Queer Inside Out poster"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 240px"
+                      unoptimized
+                      className="object-contain"
+                    />
                   </div>
 
                   <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
@@ -201,9 +179,14 @@ export default function HomePage() {
                       <Link href={`/events/${nextUpcomingEvent.slug}/`} className="btn-mag btn-filled text-center text-sm">
                         View Event →
                       </Link>
-                      <Link href="/events/" className="btn-mag btn-outline text-center text-sm">
-                        Explore Events →
-                      </Link>
+                      <a
+                        href={nextUpcomingEvent.rsvpLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-mag btn-outline text-center text-sm"
+                      >
+                        Register Now →
+                      </a>
                     </div>
                   </div>
                 </div>

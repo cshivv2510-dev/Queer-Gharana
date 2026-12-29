@@ -21,7 +21,7 @@ function formatDate(dateStr: string): string {
   });
 }
 
-export function EventPoster({ event }: { event: Event }) {
+export function EventPoster({ event, priority = false }: { event: Event; priority?: boolean }) {
   const [imageVisible, setImageVisible] = useState(true);
   const posterSrc = event.image ? `/Queer-Gharana${event.image}` : "";
 
@@ -34,6 +34,7 @@ export function EventPoster({ event }: { event: Event }) {
           fill
           sizes="(max-width: 1024px) 90vw, 360px"
           unoptimized
+          priority={priority}
           className="object-cover"
           onError={() => setImageVisible(false)}
         />
@@ -210,12 +211,12 @@ export function OfficialEventCard({ event }: { event: Event }) {
               {categoryLabels[event.category]}
             </span>
             <span className="rounded-full border border-[#DB5E81]/20 bg-[#FDF4F7] px-3 py-1 text-[10px] font-display font-semibold uppercase tracking-[0.12em] text-black/55">
-              {event.status === "confirmed"
-                ? "Confirmed"
-                : event.status === "upcoming"
-                  ? "Upcoming"
-                  : event.isPast
-                    ? "Past event"
+              {event.isPast
+                ? "Past event"
+                : event.status === "confirmed"
+                  ? "Confirmed"
+                  : event.status === "upcoming"
+                    ? "Upcoming"
                     : event.isOnline
                       ? "Upcoming online"
                       : "Upcoming"}
@@ -232,12 +233,24 @@ export function OfficialEventCard({ event }: { event: Event }) {
           </div>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-black/65">{event.description}</p>
         </div>
-        <Link
-          href={`/events/${event.slug}/`}
-          className="mt-4 inline-flex self-start text-sm font-semibold text-[#DB5E81] underline decoration-[#DB5E81] underline-offset-4"
-        >
-          View event details →
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Link
+            href={`/events/${event.slug}/`}
+            className="inline-flex self-start text-sm font-semibold text-[#DB5E81] underline decoration-[#DB5E81] underline-offset-4"
+          >
+            View event details →
+          </Link>
+          {!event.isPast && event.rsvpLink && (
+            <a
+              href={event.rsvpLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-mag btn-filled text-sm"
+            >
+              Register Now →
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
